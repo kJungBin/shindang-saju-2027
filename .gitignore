@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Local secrets & env
+.env
+.env.*
+.dev.vars
+*.dev.vars
+
+# Dependencies / build
+node_modules/
+.wrangler/
+dist/
+
+# Logs
+*.log
