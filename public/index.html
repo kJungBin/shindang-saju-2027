@@ -1254,6 +1254,293 @@ body {
   text-align: center;
   line-height: 1.55;
 }
+
+/* ── Custom 1-line question input (Page 2) ── */
+.board-divider {
+  border: 0;
+  border-top: 1px dashed var(--line);
+  margin: 15px 0 12px;
+}
+
+.board-subnote {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  color: var(--gold);
+}
+
+.board-subnote small {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.question-box {
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.question-box label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  color: var(--gold);
+}
+
+.question-box label small {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.question-box textarea {
+  width: 100%;
+  min-height: 66px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(215, 180, 106, 0.35);
+  background: #0F0B0A;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+
+.question-box textarea:focus {
+  border-color: var(--gold);
+}
+
+.question-box textarea::placeholder {
+  color: rgba(179, 164, 146, 0.65);
+}
+
+.q-meta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.q-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.q-chip {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--line-strong);
+  background: rgba(215, 180, 106, 0.07);
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.q-chip:active { transform: scale(0.97); }
+
+/* ── Deep AI report blocks (Page 3 & 5) ── */
+.oracle-sub {
+  margin: 12px 0 4px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.oracle-sub:first-child { margin-top: 0; }
+
+.oracle-body p {
+  margin: 0 0 8px;
+}
+
+.oracle-body p:last-child { margin-bottom: 0; }
+
+.ai-loading-note {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  border: 1px dashed var(--line-strong);
+  background: rgba(215, 180, 106, 0.08);
+  font-size: 12.5px;
+  color: var(--gold);
+  text-align: center;
+  animation: candlePulse 1.8s ease-in-out infinite;
+}
+
+.ai-loading-note.inline {
+  margin: 0 0 8px;
+}
+
+.ask-question-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(215, 180, 106, 0.4);
+  background: rgba(185, 43, 36, 0.14);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.ask-question-badge strong {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #FAF1DF;
+  word-break: keep-all;
+}
+
+.ask-edit-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.ask-edit-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(215, 180, 106, 0.35);
+  background: #0F0B0A;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.ask-edit-row input:focus { border-color: var(--gold); }
+
+.ask-edit-row input::placeholder { color: rgba(179, 164, 146, 0.6); }
+
+.ask-edit-btn {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(250, 241, 223, 0.35);
+  background: linear-gradient(180deg, #C8332B 0%, #8F1E18 100%);
+  color: #FAF1DF;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ask-edit-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.quarter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 420px) {
+  .quarter-grid { grid-template-columns: 1fr; }
+}
+
+.quarter-card {
+  background: #0F0B0A;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 11px;
+}
+
+.quarter-card.q1 { border-left: 3px solid #599E67; }
+.quarter-card.q2 { border-left: 3px solid #C8453B; }
+.quarter-card.q3 { border-left: 3px solid #C89B41; }
+.quarter-card.q4 { border-left: 3px solid #568EC4; }
+
+.quarter-name {
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.quarter-name small {
+  margin-left: 4px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.quarter-text {
+  margin: 0;
+  font-size: 12.6px;
+  line-height: 1.56;
+  color: #DFD3C0;
+  word-break: keep-all;
+}
+
+.lucky-actions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  counter-reset: lucky;
+}
+
+.lucky-actions li {
+  position: relative;
+  padding: 9px 11px 9px 40px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #0F0B0A;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #EFE2CC;
+  word-break: keep-all;
+  counter-increment: lucky;
+}
+
+.lucky-actions li::before {
+  content: counter(lucky);
+  position: absolute;
+  left: 10px;
+  top: 9px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--seal);
+  color: #FAF1DF;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
 </style>
 </head>
 <body>
@@ -1331,6 +1618,29 @@ body {
       <div class="toggle-row">
         <button type="button" class="chip-toggle" id="unknownTimeBtn" aria-pressed="true">시간 모름 (시주 미상)</button>
         <button type="button" class="chip-toggle" id="trueSolarBtn" aria-pressed="true">서울 시간 보정 (-30분)</button>
+      </div>
+
+      <hr class="board-divider">
+      <div class="board-subnote">
+        <span>지금 가장 궁금한 주제</span>
+        <small>하나만 골라 주시오</small>
+      </div>
+      <div class="ask-chips" id="topicChips" role="group" aria-label="고민 주제 선택">
+        <button type="button" class="ask-chip" data-topic="money" aria-pressed="true">재물·부업</button>
+        <button type="button" class="ask-chip" data-topic="love" aria-pressed="false">연애·인연</button>
+        <button type="button" class="ask-chip" data-topic="move" aria-pressed="false">이직·변동</button>
+        <button type="button" class="ask-chip" data-topic="mind" aria-pressed="false">마음·건강</button>
+      </div>
+
+      <div class="question-box">
+        <label for="userQuestion">신당에 직접 물어볼 고민 한 줄 <small>선택 · 최대 150자</small></label>
+        <textarea id="userQuestion" rows="2" maxlength="150" placeholder="예: 올해 4월에 이직해도 될까요?"></textarea>
+        <div class="q-meta"><span id="qCount">0 / 150</span></div>
+        <div class="q-examples" role="group" aria-label="질문 예시">
+          <button type="button" class="q-chip" data-q="올해 이직해도 될까요?">올해 이직해도 될까요?</button>
+          <button type="button" class="q-chip" data-q="헤어진 사람 연락 올까요?">헤어진 사람 연락 올까요?</button>
+          <button type="button" class="q-chip" data-q="부업으로 돈 벌 수 있을까요?">부업으로 돈 벌 수 있을까요?</button>
+        </div>
       </div>
 
       <button type="button" class="btn-primary" id="calcBtn">2027년 점괘 열어 보기 →</button>
@@ -2065,6 +2375,19 @@ body {
 
   let paidUnlocked = true;
   let currentAskTopic = "money";
+  let currentQuestion = "";
+  let lastQuestionUsed = "";
+  let lastComputed = null;
+  let lastChartPayload = null;
+  let lastAiReading = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   // === DOM & state ===
   const $ = id => document.getElementById(id);
@@ -2088,8 +2411,22 @@ body {
   const recentArea = $("recentArea");
   const recentList = $("recentList");
   const toastEl = $("toast");
+  const userQuestionEl = $("userQuestion");
+  const qCountEl = $("qCount");
 
   let currentStep = 1;
+
+  function updateQuestionCount() {
+    if (!userQuestionEl || !qCountEl) return;
+    qCountEl.textContent = `${userQuestionEl.value.length} / 150`;
+  }
+
+  function setAskTopic(topic) {
+    currentAskTopic = topic || "money";
+    Array.from(document.querySelectorAll(".ask-chip[data-topic]")).forEach(c => {
+      c.setAttribute("aria-pressed", String(c.dataset.topic === currentAskTopic));
+    });
+  }
 
   function goToStep(step) {
     currentStep = Math.max(1, Math.min(5, step));
@@ -2140,6 +2477,7 @@ body {
     const savedTime = localStorage.getItem("saju_time");
     const savedUnknown = localStorage.getItem("saju_unknown_time");
     const savedSolar = localStorage.getItem("saju_true_solar");
+    const savedQuestion = localStorage.getItem("saju_question") || "";
 
     userNameEl.value = savedName !== null ? savedName : "라우";
     genderEl.value = savedGender || "M";
@@ -2147,6 +2485,10 @@ body {
     birthTimeEl.value = savedTime || "12:00";
     unknownTimeBtn.setAttribute("aria-pressed", String(savedUnknown !== null ? savedUnknown === "1" : true));
     trueSolarBtn.setAttribute("aria-pressed", String(savedSolar !== null ? savedSolar === "1" : true));
+    currentQuestion = savedQuestion.slice(0, 150);
+    lastQuestionUsed = currentQuestion;
+    if (userQuestionEl) userQuestionEl.value = currentQuestion;
+    updateQuestionCount();
     syncTimeDisabled();
     renderRecent();
   }
@@ -2201,6 +2543,8 @@ body {
           if (item.timeStr) birthTimeEl.value = item.timeStr;
           syncTimeDisabled();
           saveState();
+          lastAiReading = null;
+          lastQuestionUsed = currentQuestion;
           renderResult(false);
           goToStep(3);
         });
@@ -2234,6 +2578,7 @@ body {
 
     const relations = detectRelations(r);
     const strength = analyzeStrengthAndYongsin(r);
+    lastComputed = { r, strength };
     const primaryLack = strength.yongsinEl;
     const bujeok = BUJEOK_BY_EL[primaryLack];
 
@@ -2318,11 +2663,12 @@ body {
     step3Content.innerHTML = `
       <section class="oracle-card">
         <div class="oracle-kicker">
-          <span>2027년 ${name}님 한눈에 보기</span>
+          <span>2027년 ${esc(name)}님 한눈에 보기</span>
           <span class="oracle-seal">쉬운 풀이</span>
         </div>
-        <h3 class="oracle-quote">"${yr.quote}"</h3>
-        <p class="oracle-body">${dmOracle}<br><br>${yr.body}</p>
+        <h3 class="oracle-quote">"${esc(yr.quote)}"</h3>
+        <div class="oracle-body">${dmOracle}<br><br>${yr.body}</div>
+        <div class="ai-loading-note" id="aiLoadingNote3" style="display:none;">🕯️ 신당에서 명식을 짚어 공수를 내려 적는 중...</div>
         <div class="easy-summary-strip">
           <div class="easy-stat">
             <div class="es-label">내 에너지</div>
@@ -2338,9 +2684,10 @@ body {
           </div>
         </div>
         <hr class="oracle-divider">
-        <div class="oracle-item"><h3>一. 돈 · 재물</h3><p>${yr.money}</p></div>
-        <div class="oracle-item"><h3>二. 일 · 진로</h3><p>${yr.work}</p></div>
-        <div class="oracle-item"><h3>三. 꼭 피해야 할 것</h3><p>${yr.warn}</p></div>
+        <div class="oracle-item" id="aiMoneyItem"><h3>一. 돈 · 재물</h3><p id="aiMoney">${yr.money}</p></div>
+        <div class="oracle-item" id="aiWorkItem"><h3>二. 일 · 진로</h3><p id="aiWork">${yr.work}</p></div>
+        <div class="oracle-item" id="aiLoveItem" style="display:none;"><h3>三. 사랑 · 인연</h3><p id="aiLove"></p></div>
+        <div class="oracle-item" id="aiWarnItem"><h3>四. 꼭 피해야 할 것</h3><p id="aiWarn">${yr.warn}</p></div>
       </section>
     `;
 
@@ -2393,11 +2740,60 @@ body {
         ${paidUnlocked ? (() => {
           const months = buildMonths2027(r, strength);
           const match = buildRelationsMatch(r, strength);
+          const quarters = [
+            { key: "q1", cls: "q1", name: "봄", span: "2~4월" },
+            { key: "q2", cls: "q2", name: "여름", span: "5~7월" },
+            { key: "q3", cls: "q3", name: "가을", span: "8~10월" },
+            { key: "q4", cls: "q4", name: "겨울", span: "11~1월" }
+          ];
           return `
             <div class="paid-report">
               <div>
                 <div class="paid-subhead">
-                  <span>一. 2027년 12개월 월별 운세</span>
+                  <span>一. 1:1 고민 직답</span>
+                  <span style="font-size:11px; color:var(--muted);">신당 공수</span>
+                </div>
+                <div class="ask-question-badge" id="askQuestionBadge" style="display:none;"></div>
+                <div class="ask-chips">
+                  <button type="button" class="ask-chip" data-topic="money" aria-pressed="${currentAskTopic==="money"}">재물·부업</button>
+                  <button type="button" class="ask-chip" data-topic="love" aria-pressed="${currentAskTopic==="love"}">연애·인연</button>
+                  <button type="button" class="ask-chip" data-topic="move" aria-pressed="${currentAskTopic==="move"}">이직·변동</button>
+                  <button type="button" class="ask-chip" data-topic="mind" aria-pressed="${currentAskTopic==="mind"}">마음·건강</button>
+                </div>
+                <div class="ask-edit-row">
+                  <input id="reAskInput" type="text" maxlength="150" placeholder="신당에 직접 물어볼 고민 한 줄 (예: 올해 4월에 이직해도 될까요?)">
+                  <button type="button" class="ask-edit-btn" id="reAskBtn">이 고민 묻기</button>
+                </div>
+                <div class="ai-loading-note inline" id="aiLoadingNote5" style="display:none;">🕯️ 신당에서 명식을 짚어 공수를 내려 적는 중...</div>
+                <div class="ask-answer" id="askAnswer">${buildAskAnswer(currentAskTopic, r, strength)}</div>
+              </div>
+
+              <div id="aiQuarterBlock" style="display:none;">
+                <div class="paid-subhead">
+                  <span>二. 2027 분기별 4계절 흐름</span>
+                  <span style="font-size:11px; color:var(--muted);">봄 · 여름 · 가을 · 겨울</span>
+                </div>
+                <div class="quarter-grid">
+                  ${quarters.map(q => `
+                    <div class="quarter-card ${q.cls}" data-q="${q.key}">
+                      <div class="quarter-name">${q.name} <small>${q.span}</small></div>
+                      <p class="quarter-text"></p>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div id="aiLuckyBlock" style="display:none;">
+                <div class="paid-subhead">
+                  <span>三. 2027 개운 행동 3가지</span>
+                  <span style="font-size:11px; color:var(--muted);">바로 실천</span>
+                </div>
+                <ol class="lucky-actions" id="luckyActionsList"></ol>
+              </div>
+
+              <div>
+                <div class="paid-subhead">
+                  <span>四. 2027년 12개월 월별 운세</span>
                   <span style="font-size:11px; color:var(--muted);">언제 좋고 조심해야 할까?</span>
                 </div>
                 <div class="month-grid">
@@ -2415,7 +2811,7 @@ body {
 
               <div>
                 <div class="paid-subhead">
-                  <span>二. 피해야 할 인연 · 잘 맞는 인연</span>
+                  <span>五. 피해야 할 인연 · 잘 맞는 인연</span>
                   <span style="font-size:11px; color:var(--muted);">일지(${BRANCHES[r.dBranch]}) &amp; 용신 기준</span>
                 </div>
                 <div class="match-grid">
@@ -2423,26 +2819,13 @@ body {
                   <div class="match-box match-warn"><strong>${match.badTitle}</strong>${match.badDesc}</div>
                 </div>
               </div>
-
-              <div>
-                <div class="paid-subhead">
-                  <span>三. 고민 1가지 신당 맞춤 공수</span>
-                  <span style="font-size:11px; color:var(--muted);">주제 선택 (실배포 시 AI 직답 연결)</span>
-                </div>
-                <div class="ask-chips">
-                  <button type="button" class="ask-chip" data-topic="money" aria-pressed="${currentAskTopic==="money"}">재물·부업</button>
-                  <button type="button" class="ask-chip" data-topic="love" aria-pressed="${currentAskTopic==="love"}">연애·인연</button>
-                  <button type="button" class="ask-chip" data-topic="move" aria-pressed="${currentAskTopic==="move"}">이직·변동</button>
-                  <button type="button" class="ask-chip" data-topic="mind" aria-pressed="${currentAskTopic==="mind"}">마음·건강</button>
-                </div>
-                <div class="ask-answer" id="askAnswer">${buildAskAnswer(currentAskTopic, r, strength)}</div>
-              </div>
             </div>
           `;
         })() : `
           <div class="paywall-blur">
             🔒 2027년 1월~12월 월별 삼재·충·합 달력<br>
             🔒 반드시 거리를 두어야 할 띠·인연 유형<br>
+            🔒 분기별 4계절 흐름과 2027 개운 행동 3가지<br>
             🔒 묻고 싶은 한 가지 고민에 대한 신당 맞춤 공수
           </div>
         `}
@@ -2569,16 +2952,25 @@ body {
       });
     }
 
-    Array.from(document.querySelectorAll(".ask-chip")).forEach(chip => {
-      chip.addEventListener("click", () => {
-        currentAskTopic = chip.dataset.topic;
-        Array.from(document.querySelectorAll(".ask-chip")).forEach(c => {
-          c.setAttribute("aria-pressed", String(c.dataset.topic === currentAskTopic));
-        });
-        const ans = $("askAnswer");
-        if (ans) ans.textContent = buildAskAnswer(currentAskTopic, r, strength);
+    const reAskInput = $("reAskInput");
+    const reAskBtn = $("reAskBtn");
+    if (reAskInput) reAskInput.value = lastQuestionUsed || currentQuestion || "";
+    if (reAskInput && reAskBtn) {
+      reAskBtn.addEventListener("click", () => {
+        currentQuestion = (reAskInput.value || "").trim().slice(0, 150);
+        lastQuestionUsed = currentQuestion;
+        if (userQuestionEl) userQuestionEl.value = currentQuestion;
+        updateQuestionCount();
+        try { localStorage.setItem("saju_question", currentQuestion); } catch {}
+        fetchAiReading(currentAskTopic, currentQuestion);
       });
-    });
+      reAskInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); reAskBtn.click(); }
+      });
+    }
+
+    // 같은 명식에서 패널을 다시 그렸을 때(유료 토글 등) 이미 받은 AI 공수를 되살림
+    if (lastAiReading) applyAiReading(lastAiReading);
 
     const copyBtn = $("copySummaryBtn");
     const shareBox = $("shareSummaryBox");
@@ -2606,13 +2998,95 @@ body {
     saveState();
   });
 
-  let lastChartPayload = null;
-  let lastAiReading = null;
+  function setAiLoading(on) {
+    const note3 = $("aiLoadingNote3");
+    const note5 = $("aiLoadingNote5");
+    if (note3) note3.style.display = on ? "block" : "none";
+    if (note5) note5.style.display = on ? "block" : "none";
+    const badge = document.querySelector("#step3Content .oracle-seal");
+    if (on && badge) badge.textContent = "신당 공수 적는 중…";
+    const btn = $("reAskBtn");
+    if (btn) {
+      btn.disabled = on;
+      btn.textContent = on ? "공수 내리는 중…" : "이 고민 묻기";
+    }
+  }
 
-  async function fetchAiReading(topic = currentAskTopic) {
+  function applyAiReading(reading) {
+    if (!reading || typeof reading !== "object") return;
+    const setText = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.textContent = val; };
+    const showEl = (sel, on) => { const el = document.querySelector(sel); if (el) el.style.display = on ? "" : "none"; };
+
+    // ── Page 3: 요약 ──
+    const qEl = document.querySelector("#step3Content .oracle-quote");
+    if (qEl && reading.quote) qEl.textContent = `"${reading.quote}"`;
+    const bEl = document.querySelector("#step3Content .oracle-body");
+    if (bEl && (reading.personality || reading.yearSummary)) {
+      bEl.innerHTML =
+        (reading.personality ? `<div class="oracle-sub">타고난 결 · 속내</div><p>${esc(reading.personality)}</p>` : "") +
+        (reading.yearSummary ? `<div class="oracle-sub">2027 정미년 전체 흐름</div><p>${esc(reading.yearSummary)}</p>` : "");
+    }
+    setText("#aiMoney", reading.money);
+    setText("#aiWork", reading.work);
+    setText("#aiWarn", reading.warn);
+    if (reading.love) {
+      setText("#aiLove", reading.love);
+      showEl("#aiLoveItem", true);
+    }
+
+    // ── Page 5: 1:1 고민 직답 ──
+    const badge = $("askQuestionBadge");
+    if (badge) {
+      if (lastQuestionUsed) {
+        badge.style.display = "flex";
+        badge.innerHTML = `<span>손님이 적은 고민</span><strong>“${esc(lastQuestionUsed)}”</strong>`;
+      } else {
+        badge.style.display = "none";
+        badge.innerHTML = "";
+      }
+    }
+    if (reading.askReply) setText("#askAnswer", reading.askReply);
+
+    // ── Page 5: 분기별 4계절 흐름 ──
+    const qf = reading.quarterFlow || {};
+    let qShown = 0;
+    ["q1", "q2", "q3", "q4"].forEach(k => {
+      const card = document.querySelector(`.quarter-card[data-q="${k}"]`);
+      if (!card) return;
+      const txt = typeof qf[k] === "string" ? qf[k].trim() : "";
+      const p = card.querySelector(".quarter-text");
+      if (txt) {
+        if (p) p.textContent = txt;
+        card.style.display = "";
+        qShown++;
+      } else {
+        card.style.display = "none";
+      }
+    });
+    showEl("#aiQuarterBlock", qShown > 0);
+
+    // ── Page 5: 2027 개운 행동 3가지 ──
+    const list = $("luckyActionsList");
+    const actions = Array.isArray(reading.luckyActions)
+      ? reading.luckyActions.filter(x => typeof x === "string" && x.trim())
+      : [];
+    if (list) {
+      list.innerHTML = "";
+      actions.slice(0, 3).forEach(a => {
+        const li = document.createElement("li");
+        li.textContent = a.trim();
+        list.appendChild(li);
+      });
+    }
+    showEl("#aiLuckyBlock", actions.length > 0);
+  }
+
+  async function fetchAiReading(topic = currentAskTopic, question = currentQuestion) {
     if (!lastChartPayload) return;
-    const badge = document.querySelector(".oracle-seal");
-    if (badge) badge.textContent = "신당 기운 읽는 중…";
+    const q = String(question || "").trim().slice(0, 150);
+    lastQuestionUsed = q;
+    currentQuestion = q;
+    setAiLoading(true);
     try {
       const res = await fetch("/api/reading", {
         method: "POST",
@@ -2621,32 +3095,24 @@ body {
           name: userNameEl.value.trim() || "그대",
           gender: genderEl.value,
           topic,
+          question: q,
           chart: lastChartPayload
         })
       });
       if (!res.ok) throw new Error("API unavailable");
       const data = await res.json();
+      setAiLoading(false);
+      const badge = document.querySelector("#step3Content .oracle-seal");
       if (data && data.ok && data.reading) {
         lastAiReading = data.reading;
-        const qEl = document.querySelector(".oracle-quote");
-        const bEl = document.querySelector(".oracle-body");
-        const items = document.querySelectorAll(".oracle-item p");
-        const ansEl = $("askAnswer");
-        if (qEl && lastAiReading.quote) qEl.textContent = `"${lastAiReading.quote}"`;
-        if (bEl && (lastAiReading.personality || lastAiReading.yearSummary)) {
-          bEl.innerHTML = `${lastAiReading.personality || ""}<br><br>${lastAiReading.yearSummary || ""}`;
-        }
-        if (items.length >= 3) {
-          if (lastAiReading.money) items[0].textContent = lastAiReading.money;
-          if (lastAiReading.work) items[1].textContent = lastAiReading.work;
-          if (lastAiReading.warn) items[2].textContent = lastAiReading.warn;
-        }
-        if (ansEl && lastAiReading.askReply) ansEl.textContent = lastAiReading.askReply;
+        applyAiReading(lastAiReading);
         if (badge) badge.textContent = data.cached ? "AI 맞춤 풀이 (캐시)" : "AI 실시간 풀이";
         return;
       }
       if (badge) badge.textContent = "기본 만세력 풀이";
     } catch {
+      setAiLoading(false);
+      const badge = document.querySelector("#step3Content .oracle-seal");
       if (badge) badge.textContent = "기본 만세력 풀이";
     }
   }
@@ -2670,9 +3136,45 @@ body {
 
   calcBtn.addEventListener("click", () => {
     toggleBgm(true);
+    currentQuestion = ((userQuestionEl && userQuestionEl.value) || "").trim().slice(0, 150);
+    lastQuestionUsed = currentQuestion;
+    try { localStorage.setItem("saju_question", currentQuestion); } catch {}
+    lastAiReading = null;
     renderResult(true);
     goToStep(3);
-    fetchAiReading(currentAskTopic);
+    fetchAiReading(currentAskTopic, currentQuestion);
+  });
+
+  if (userQuestionEl) {
+    userQuestionEl.addEventListener("input", () => {
+      if (userQuestionEl.value.length > 150) userQuestionEl.value = userQuestionEl.value.slice(0, 150);
+      currentQuestion = userQuestionEl.value.trim();
+      updateQuestionCount();
+    });
+  }
+
+  // 주제 칩 · 예시 질문 칩은 페이지 2와 5에 모두 있으므로 문서 단위 위임으로 처리
+  document.addEventListener("click", (e) => {
+    if (!e.target || !e.target.closest) return;
+    const topicChip = e.target.closest(".ask-chip[data-topic]");
+    if (topicChip) {
+      setAskTopic(topicChip.dataset.topic);
+      if (currentStep === 5 && lastComputed) {
+        const ans = $("askAnswer");
+        if (ans && !(lastAiReading && lastQuestionUsed)) {
+          ans.textContent = buildAskAnswer(currentAskTopic, lastComputed.r, lastComputed.strength);
+        }
+        if (lastChartPayload) fetchAiReading(currentAskTopic, currentQuestion);
+      }
+      return;
+    }
+    const qChip = e.target.closest(".q-chip[data-q]");
+    if (qChip && userQuestionEl) {
+      userQuestionEl.value = qChip.dataset.q.slice(0, 150);
+      currentQuestion = userQuestionEl.value;
+      updateQuestionCount();
+      userQuestionEl.focus();
+    }
   });
 
   loadInitialState();
