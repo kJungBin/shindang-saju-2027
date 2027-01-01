@@ -214,8 +214,8 @@ function checkRateLimit(ip, limit, scope = "") {
   return true;
 }
 
-// ── 유료 잠금(2027-01-05 00:00 KST 자동 전환) · 열람 코드 검증 ──
-const PAYWALL_AT = "2027-01-05T00:00:00+09:00";
+// ── 유료 잠금(2027-01-02 00:00 KST 즉시 시행 · 신년 한정 오픈가 1,900원) · 열람 코드 검증 ──
+const PAYWALL_AT = "2027-01-02T00:00:00+09:00";
 const UNLOCK_ATTEMPTS_PER_IP_DAY = 15;
 
 function kstDayTag() {
