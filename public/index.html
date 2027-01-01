@@ -2121,7 +2121,7 @@ body {
       <div class="grid-2">
         <div class="field">
           <label for="userName">성함 (또는 별칭)</label>
-          <input id="userName" type="text" placeholder="예: 라우" maxlength="12">
+          <input id="userName" type="text" placeholder="이름 또는 별명 (예: 김민수)" maxlength="12">
         </div>
         <div class="field">
           <label for="gender">성별</label>
@@ -2190,7 +2190,7 @@ body {
           <div class="compat-person-head"><span class="compat-tag tag-a">A</span><strong>나</strong></div>
           <div class="field">
             <label for="cAName">이름 (또는 별칭)</label>
-            <input id="cAName" type="text" placeholder="예: 라우" maxlength="12">
+            <input id="cAName" type="text" placeholder="이름 또는 별명 (예: 김민수)" maxlength="12">
           </div>
           <div class="field">
             <label for="cAGender">성별</label>
@@ -4043,23 +4043,16 @@ body {
   }
 
   function loadInitialState() {
-    const savedName = localStorage.getItem("saju_name");
-    const savedGender = localStorage.getItem("saju_gender");
-    const savedDate = localStorage.getItem("saju_date");
-    const savedTime = localStorage.getItem("saju_time");
-    const savedUnknown = localStorage.getItem("saju_unknown_time");
-    const savedSolar = localStorage.getItem("saju_true_solar");
-    const savedQuestion = localStorage.getItem("saju_question") || "";
-
-    userNameEl.value = savedName !== null ? savedName : "라우";
-    genderEl.value = savedGender || "M";
-    birthDateEl.value = savedDate || "1999-10-13";
-    birthTimeEl.value = savedTime || "12:00";
-    unknownTimeBtn.setAttribute("aria-pressed", String(savedUnknown !== null ? savedUnknown === "1" : true));
-    trueSolarBtn.setAttribute("aria-pressed", String(savedSolar !== null ? savedSolar === "1" : true));
-    currentQuestion = savedQuestion.slice(0, 150);
-    lastQuestionUsed = currentQuestion;
-    if (userQuestionEl) userQuestionEl.value = currentQuestion;
+    // 새 방문자는 항상 빈 입력으로 시작한다 (저장된 개인 정보는 페이지 로드 시 초기화됨)
+    userNameEl.value = "";
+    genderEl.value = "M";
+    birthDateEl.value = "";
+    birthTimeEl.value = "";
+    unknownTimeBtn.setAttribute("aria-pressed", "true");
+    trueSolarBtn.setAttribute("aria-pressed", "true");
+    currentQuestion = "";
+    lastQuestionUsed = "";
+    if (userQuestionEl) userQuestionEl.value = "";
     updateQuestionCount();
     syncTimeDisabled();
     renderRecent();
@@ -4962,7 +4955,7 @@ body {
     e.gender.value = genderEl.value === "F" ? "F" : "M";
     e.cal.value = "solar";
     e.date.value = birthDateEl.value || "";
-    e.time.value = birthTimeEl.value || "12:00";
+    e.time.value = birthTimeEl.value || "";
     e.unknownBtn.setAttribute("aria-pressed", unknownTimeBtn.getAttribute("aria-pressed"));
     e.leapBtn.setAttribute("aria-pressed", "false");
     syncCompatPerson("A");
@@ -5776,9 +5769,22 @@ body {
     }
   });
 
+  // === 새 방문 초기화: 개인 입력·최근 명식·궁합 저장값을 지우고 오늘의 일진 뽑기만 유지 ===
+  function resetVisitorDataOnLoad() {
+    try {
+      const stale = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || key === DAILY_DRAWN_KEY) continue;
+        if (key.indexOf("saju_") === 0) stale.push(key);
+      }
+      stale.forEach((key) => localStorage.removeItem(key));
+    } catch {}
+  }
+
+  resetVisitorDataOnLoad();
   loadInitialState();
   loadCompatState();
-  renderResult(false);
   renderDailyCards();
   updateFreeEventBanners();
   setInterval(updateFreeEventBanners, 1000);
