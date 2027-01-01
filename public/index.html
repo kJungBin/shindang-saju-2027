@@ -1541,6 +1541,320 @@ body {
   display: grid;
   place-items: center;
 }
+
+/* ── 오늘의 일진 뽑기 (Daily Iljin Fortune Card) ── */
+.daily-card {
+  margin-top: 14px;
+  padding: 14px 14px 15px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(185, 43, 36, 0.5);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(185, 43, 36, 0.2), transparent 55%),
+    linear-gradient(180deg, #1B1210 0%, #110C0B 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+}
+
+.daily-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.daily-kicker {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+}
+
+.daily-date {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.daily-iljin {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.daily-iljin b {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: #FAF1DF;
+  letter-spacing: 0.02em;
+}
+
+.daily-stage { perspective: 1400px; }
+
+.daily-flip {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.22, 0.68, 0.2, 1);
+}
+
+.daily-stage.is-open .daily-flip { transform: rotateY(180deg); }
+
+.daily-face {
+  grid-area: 1 / 1;
+  transform: rotateY(0deg);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 8px;
+}
+
+.daily-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 12px;
+  border: 1px dashed var(--line-strong);
+  background: radial-gradient(circle at 50% 42%, rgba(215, 180, 106, 0.12), transparent 68%), #0D0908;
+}
+
+.daily-stage.is-open .daily-front { pointer-events: none; }
+
+.daily-talisman {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 112px;
+  padding: 10px 12px 8px;
+  border: 3px double var(--bujeok-ink);
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 240, 170, 0.4), transparent 65%),
+    var(--bujeok);
+  color: var(--bujeok-ink);
+  box-shadow: 0 0 0 4px rgba(231, 200, 103, 0.08), 0 8px 20px rgba(0, 0, 0, 0.55);
+  animation: talismanBreath 3.6s ease-in-out infinite;
+}
+
+@keyframes talismanBreath {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(231, 200, 103, 0.08), 0 8px 20px rgba(0, 0, 0, 0.55); }
+  50% { box-shadow: 0 0 0 9px rgba(231, 200, 103, 0.03), 0 8px 24px rgba(185, 43, 36, 0.45); }
+}
+
+.dt-top {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #7A140F;
+}
+
+.dt-hanja {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-brush);
+  font-size: 40px;
+  line-height: 1.02;
+  letter-spacing: 0.04em;
+  color: #A41C14;
+  text-shadow: 0 1px 0 rgba(255, 240, 190, 0.6);
+  margin: 4px 0;
+}
+
+.dt-bot {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  color: #5C0F0B;
+  letter-spacing: 0.02em;
+}
+
+.daily-front-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.daily-flip-btn {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 7px;
+  border: 1px solid rgba(215, 180, 106, 0.7);
+  background: linear-gradient(180deg, rgba(215, 180, 106, 0.26), rgba(185, 43, 36, 0.34));
+  color: #FAF1DF;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.daily-flip-btn:active { transform: scale(0.97); }
+
+.daily-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px 13px 12px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, #1A1210 0%, #0F0B0A 100%);
+}
+
+.daily-stage:not(.is-open) .daily-back { pointer-events: none; }
+
+.daily-result-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.daily-grade {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.dg-daegil { background: linear-gradient(180deg, #F3D783 0%, #C99A3B 100%); color: #2A1808; box-shadow: 0 0 14px rgba(231, 200, 103, 0.45); }
+.dg-junggil { background: rgba(215, 180, 106, 0.18); color: var(--gold); border: 1px solid var(--gold); }
+.dg-pyeong { background: rgba(215, 180, 106, 0.08); color: #D8CBB8; border: 1px solid var(--line-strong); }
+.dg-sohyung { background: rgba(200, 120, 60, 0.16); color: #EBB07A; border: 1px solid rgba(200, 120, 60, 0.6); }
+.dg-juui { background: rgba(200, 69, 59, 0.2); color: #F7ABA4; border: 1px solid rgba(200, 69, 59, 0.72); }
+
+.daily-title {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.daily-line {
+  margin: 0;
+  font-family: var(--font-brush);
+  font-size: 24px;
+  line-height: 1.34;
+  color: #FAF1DF;
+  word-break: keep-all;
+}
+
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+@media (max-width: 420px) {
+  .daily-grid { grid-template-columns: 1fr; }
+}
+
+.daily-cell {
+  background: #0B0807;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: #DFD3C0;
+  word-break: keep-all;
+}
+
+.daily-cell span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+.daily-cell.do { border-left: 3px solid #599E67; }
+.daily-cell.do span { color: #9ED6A8; }
+.daily-cell.avoid { border-left: 3px solid #C8453B; }
+.daily-cell.avoid span { color: #F5A39C; }
+
+.daily-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12.5px;
+  color: #DFD3C0;
+}
+
+.daily-meta > div { display: inline-flex; align-items: center; gap: 5px; }
+
+.daily-meta .key {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.daily-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 241, 223, 0.45);
+}
+
+.daily-userhint {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px dashed var(--line-strong);
+  background: rgba(215, 180, 106, 0.06);
+  font-size: 12.3px;
+  line-height: 1.5;
+  color: #E8DCC9;
+  word-break: keep-all;
+}
+
+.daily-userhint b { color: var(--gold); font-family: var(--font-display); }
+
+.daily-foot {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── 신년 한정 오픈가 배너 (Page 5) ── */
+.price-banner {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 12px;
+  padding: 11px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(215, 180, 106, 0.55);
+  background: linear-gradient(90deg, rgba(185, 43, 36, 0.3), rgba(215, 180, 106, 0.12));
+}
+
+.price-opening {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #FAF1DF;
+}
+
+.price-sub { font-size: 11.5px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-flip { transition: none; }
+  .daily-talisman { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -1587,6 +1901,9 @@ body {
     <p class="disclaimer" style="margin-top:10px;">
       소리를 켜고 보시면 몰입감이 확 올라가요 (우측 상단 버튼).
     </p>
+
+    <!-- 오늘의 일진 뽑기: 생년월일 없이도 매일 한 장 -->
+    <section class="daily-card" id="dailyCardP1" aria-label="오늘의 일진 뽑기"></section>
   </div>
 
   <!-- Step 2: Input -->
@@ -2260,6 +2577,263 @@ body {
     water: "수(水) 기운이 말라 있으니, 정미년의 불길 속에서 마음이 달아올라 밤의 결정이 급해지기 쉽소."
   };
 
+  // === 오늘의 일진 뽑기 (Daily Iljin Fortune — zero-API, deterministic) ===
+  // 오늘의 일진(일주)은 기존 만세력 헬퍼 computeSaju로 계산(KST 날짜 기준)하고,
+  // 부적은 (KST 날짜 + 저장된 일간) 시드로 고정 추첨한다. 같은 날 같은 사람에게는 늘 같은 부적,
+  // 자정이 지나면 새 부적이 걸린다. Gemini API는 전혀 쓰지 않는다.
+  const DAILY_DRAWN_KEY = "saju_daily_drawn";
+
+  const DAILY_GRADES = {
+    daegil: { label: "대길", hanja: "大吉" },
+    junggil: { label: "중길", hanja: "中吉" },
+    pyeong: { label: "평", hanja: "平" },
+    sohyung: { label: "소흉", hanja: "小凶" },
+    juui: { label: "주의", hanja: "注意" }
+  };
+
+  const DAILY_FORTUNES = [
+    { grade: "daegil", title: "문이 활짝 열리는 날",
+      line: "오늘은 막혀 있던 문이 스스로 열리는 날이오. 미뤄 둔 청을 지금 꺼내시오.",
+      good: "미뤄 둔 부탁이나 연락 하나를 먼저 꺼내시오.",
+      avoid: "때만 재며 망설이는 것. 오늘 지나면 문이 닫히오.",
+      color: "촛불 주홍", colorHex: "#C8453B", time: "오전 9~11시 (사시)" },
+    { grade: "daegil", title: "곳간에 불이 드는 날",
+      line: "들어오는 기운이 두 배로 붙는 날이오. 작은 이득이라도 움켜쥐시오.",
+      good: "미수금·작은 수익·떠 있는 혜택을 오늘 챙기시오.",
+      avoid: "들어온 돈을 자랑하거나 급히 남에게 빌려주는 것.",
+      color: "금박 노랑", colorHex: "#D7B46A", time: "정오 전후 (오시)" },
+    { grade: "junggil", title: "사람이 사람을 부르는 날",
+      line: "귀인의 얼굴을 오늘 먼저 알아보시오. 낯익은 이름 하나가 복을 물고 오오.",
+      good: "안부를 미뤄 둔 사람에게 먼저 연락하시오.",
+      avoid: "연락을 읽고도 답하지 않거나 약속을 흐지부지 미루는 것.",
+      color: "한지 미색", colorHex: "#EDE1C7", time: "오후 5~7시 (유시)" },
+    { grade: "junggil", title: "발밑이 미끄러지지 않는 날",
+      line: "발걸음이 앞서는 날이오. 오늘의 한 걸음은 뒷걸음이 아니라 한 칸 나아감이오.",
+      good: "미뤄 둔 신청서·지원·문의 한 건을 오늘 내려보내시오.",
+      avoid: "남의 속도와 견주며 스스로를 깎아내리는 것.",
+      color: "쑥빛 초록", colorHex: "#599E67", time: "오전 7~9시 (진시)" },
+    { grade: "junggil", title: "종이에 기운이 어리는 날",
+      line: "머릿속으로만 굴리던 생각이 오늘 비로소 자리를 잡소. 적어야 풀리오.",
+      good: "떠오른 생각을 종이나 메모에 한 줄이라도 적으시오.",
+      avoid: "머릿속으로만 굴리며 밤을 새우는 것.",
+      color: "먹빛 남색", colorHex: "#34496B", time: "밤 9~11시 (해시)" },
+    { grade: "junggil", title: "사방이 고요히 눌러앉는 날",
+      line: "크게 일으키지 않아도 기운이 제자리를 잡는 날이오. 정돈이 곧 복이오.",
+      good: "흩어진 책상·서류·할 일 목록을 한 번 정리하시오.",
+      avoid: "분위기에 휩쓸려 급하게 판을 바꾸는 것.",
+      color: "황토 갈색", colorHex: "#C89B41", time: "오후 3~5시 (신시)" },
+    { grade: "pyeong", title: "물결이 잔잔한 날",
+      line: "무탈함이 곧 복이오. 오늘은 바람을 거스르지 말고 흐름에 몸을 맡기시오.",
+      good: "밀린 잔일 하나를 조용히 끝내시오.",
+      avoid: "큰돈이 오가는 계약이나 윽박지르는 말다툼.",
+      color: "무쇠 은회색", colorHex: "#CFD4DC", time: "오전 11시~오후 1시 (오시)" },
+    { grade: "pyeong", title: "기다림이 덕이 되는 날",
+      line: "오늘은 내려서야 할 때가 아니라 기다려야 할 때요. 재촉하면 기운이 흩어지오.",
+      good: "결정은 하루 묵히고, 확인해야 할 사실만 차분히 점검하시오.",
+      avoid: "답장이 없다고 벌써 마음이 식어 버리는 것.",
+      color: "자줏빛 회색", colorHex: "#7A6A8A", time: "자정 전후 (자시)" },
+    { grade: "pyeong", title: "입에 복이 드는 날",
+      line: "따뜻한 한 그릇이 오늘의 기운을 고르게 채워 주오. 밥부터 챙기시오.",
+      good: "혼자라도 제때 따뜻한 밥을 챙겨 드시오.",
+      avoid: "끼니를 굶거나 커피로만 버티는 것.",
+      color: "한지 미색", colorHex: "#EDE1C7", time: "오후 7~9시 (술시)" },
+    { grade: "sohyung", title: "구름이 해를 가리는 날",
+      line: "작은 오해가 그림자처럼 따라붙는 날이오. 말은 짧게, 확인은 두 번 하시오.",
+      good: "메시지·문서를 보내기 전에 한 번 더 읽고 보내시오.",
+      avoid: "뜬금없이 돈 이야기를 꺼내거나 약속 시간을 어기는 것.",
+      color: "잿빛 보라", colorHex: "#6B5B7B", time: "오전 5~7시 (묘시)" },
+    { grade: "sohyung", title: "바람에 촛불이 흔들리는 날",
+      line: "마음이 급해지면 촛불이 먼저 꺼지오. 오늘의 결정은 해가 뜬 뒤에 다시 보시오.",
+      good: "큰 결정은 하루 묵혔다가 아침에 다시 확인하시오.",
+      avoid: "화가 난 채로 보내는 메시지·메일·충동 결제.",
+      color: "검은 먹빛", colorHex: "#3B332E", time: "오전 7~9시 (진시)" },
+    { grade: "sohyung", title: "물길이 돌아 흐르는 날",
+      line: "재물이 새는 틈이 숨어 있는 날이오. 지갑을 열기 전에 한 번 더 손을 멈추시오.",
+      good: "고정 지출·구독·자동결제를 한 번 훑어보시오.",
+      avoid: "홧김 결제와 한 방을 노리는 지출.",
+      color: "짙은 남색", colorHex: "#3A5A9E", time: "오후 5~7시 (유시)" },
+    { grade: "juui", title: "칼날이 시린 날",
+      line: "한 마디가 칼이 되는 날이오. 오늘은 이기려 들지 말고 입을 닫으시오.",
+      good: "숨을 세 번 고르고, 하고 싶은 말의 절반만 하시오.",
+      avoid: "옳고 그름을 따지는 논쟁과 밤늦게 보내는 긴 문자.",
+      color: "자주빛 검정", colorHex: "#4A2338", time: "오후 7~9시 (술시)" },
+    { grade: "juui", title: "불씨가 튀는 날",
+      line: "조급함이 불씨가 되어 번지는 날이오. 오늘은 불을 지르지 말고 끄시오.",
+      good: "일정에서 두 가지를 덜어 내고, 잠과 물을 먼저 챙기시오.",
+      avoid: "무리한 일정과 성급한 운전, 끼어들기.",
+      color: "촛불 주홍", colorHex: "#C8453B", time: "자정 전후 (자시)" },
+    { grade: "juui", title: "고개를 숙여야 지나가는 날",
+      line: "치고 나가면 되돌아오는 날이오. 오늘은 참는 자가 복을 지고 가오.",
+      good: "할 일을 적어 두고, 오늘은 새 안건을 만들지 마시오.",
+      avoid: "윗사람·거래처와의 정면 충돌과 서두른 계약.",
+      color: "무쇠 은회색", colorHex: "#CFD4DC", time: "오전 5~7시 (묘시)" },
+    { grade: "junggil", title: "인연이 다시 이어지는 날",
+      line: "끊겼던 실이 가볍게 이어지는 날이오. 먼저 손 내미는 쪽이 복을 쥐오.",
+      good: "궁금했던 옛 인연에게 짧게 안부를 전하시오.",
+      avoid: "지난 서운함을 다시 꺼내 들추는 것.",
+      color: "촛불 주홍", colorHex: "#C8453B", time: "오후 9~11시 (해시)" }
+  ];
+
+  const DAILY_TENGOD_HINT = {
+    "비견": "내 페이스가 강해지는 날이니 고집만 살피시오.",
+    "겁재": "지출과 비교 심리가 올라오는 날이니 지갑을 단속하시오.",
+    "식신": "재주와 말이 잘 풀리는 날이니 밥도 잘 챙기시오.",
+    "상관": "표현이 살아나나 말 실수만 조심하시오.",
+    "편재": "뜻밖의 기회와 지출이 함께 오는 날이오.",
+    "정재": "알짜를 차곡히 챙기기 좋은 날이오.",
+    "편관": "압박이 몰려오나 버티면 한 체급 오르는 날이오.",
+    "정관": "바르게 하면 신뢰가 붙는 날이오.",
+    "편인": "직관이 날카롭고 생각이 깊어지는 날이오.",
+    "정인": "도움과 귀한 정보가 들어오는 날이오."
+  };
+
+  function getKstDateStr() {
+    // 기기 시간대와 무관하게 한국 시간(UTC+9) 기준 날짜 YYYY-MM-DD
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+
+  function dailyHash(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 13;
+    h = Math.imul(h, 0x5bd1e995);
+    h ^= h >>> 15;
+    return h >>> 0;
+  }
+
+  function loadDailyDrawn() {
+    try {
+      const o = JSON.parse(localStorage.getItem(DAILY_DRAWN_KEY) || "null");
+      if (o && typeof o === "object" && typeof o.date === "string" && Number.isInteger(o.idx)) return o;
+    } catch {}
+    return null;
+  }
+
+  function getSavedDayStem() {
+    try {
+      const dateStr = localStorage.getItem("saju_date");
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+      const timeStr = localStorage.getItem("saju_time") || "12:00";
+      const unknownTime = (localStorage.getItem("saju_unknown_time") || "1") === "1";
+      const useTrueSolar = (localStorage.getItem("saju_true_solar") || "0") === "1";
+      return computeSaju(dateStr, timeStr, unknownTime, useTrueSolar).dStem;
+    } catch { return null; }
+  }
+
+  function todayFortune() {
+    const todayStr = getKstDateStr();
+    const dayStem = getSavedDayStem();
+    const seed = `${todayStr}|${dayStem != null ? "dm" + dayStem : "guest"}`;
+    const saved = loadDailyDrawn();
+    const drawn = !!(saved && saved.date === todayStr && saved.idx >= 0 && saved.idx < DAILY_FORTUNES.length);
+    const idx = drawn ? saved.idx : (dailyHash(seed) % DAILY_FORTUNES.length);
+    // 오늘의 일진(일주): 기존 만세력 계산 헬퍼를 그대로 사용 (정오 기준 → 날짜의 일주)
+    const iljin = computeSaju(todayStr, "12:00", true, false);
+    return { todayStr, dayStem, seed, drawn, idx, iljin };
+  }
+
+  function dailyCardInnerHTML(state, forceClosed = false) {
+    const { todayStr, dayStem, idx, iljin } = state;
+    const open = state.drawn && !forceClosed;
+    const tStem = iljin.dStem;
+    const tBranch = iljin.dBranch;
+    const ganjiKr = `${STEMS[tStem]}${BRANCHES[tBranch]}일`;
+    const ganjiHanja = `${STEMS_H[tStem]}${BRANCHES_H[tBranch]}日`;
+    const [ty, tm, td] = todayStr.split("-").map(Number);
+    const weekday = ["일", "월", "화", "수", "목", "금", "토"][new Date(Date.UTC(ty, tm - 1, td)).getUTCDay()];
+    const dateLabel = `${todayStr.replace(/-/g, ".")} (${weekday})`;
+    const elPair = `${STEMS[tStem]}${EL_NAME[STEM_EL[tStem]]} · ${BRANCHES[tBranch]}${EL_NAME[BRANCH_EL[tBranch]]}`;
+    const f = DAILY_FORTUNES[idx];
+    const g = DAILY_GRADES[f.grade] || DAILY_GRADES.pyeong;
+
+    let userHint = "";
+    if (dayStem != null) {
+      const god = tenGod(dayStem, tStem);
+      userHint = `<p class="daily-userhint">그대 일간(<b>${STEMS[dayStem]}${EL_NAME[STEM_EL[dayStem]]}</b>)에게 오늘은 <b>${god}</b>의 기운 — ${DAILY_TENGOD_HINT[god] || "차분히 흐름을 살피시오."}</p>`;
+    }
+
+    return `
+      <div class="daily-head">
+        <span class="daily-kicker">🎴 오늘의 일진 뽑기</span>
+        <span class="daily-date">${dateLabel}</span>
+      </div>
+      <p class="daily-iljin">오늘의 일진 <b>${ganjiKr}(${ganjiHanja})</b> · ${elPair}</p>
+      <div class="daily-stage ${open ? "is-open" : ""}">
+        <div class="daily-flip">
+          <div class="daily-face daily-front" aria-hidden="${open ? "true" : "false"}">
+            <div class="daily-talisman" aria-hidden="true">
+              <span class="dt-top">今日 日辰符</span>
+              <span class="dt-hanja">${STEMS_H[tStem]}${BRANCHES_H[tBranch]}</span>
+              <span class="dt-bot">${ganjiKr}</span>
+            </div>
+            <p class="daily-front-note">오늘의 부적이 아직 봉해져 있소. 손끝으로 봉인을 풀어 보시오.</p>
+            <button type="button" class="daily-flip-btn" data-daily-flip>오늘의 부적 뒤집기</button>
+          </div>
+          <div class="daily-face daily-back" aria-hidden="${open ? "false" : "true"}">
+            <div class="daily-result-top">
+              <span class="daily-grade dg-${f.grade}">${g.label} ${g.hanja}</span>
+              <span class="daily-title">${f.title}</span>
+            </div>
+            <p class="daily-line">“${f.line}”</p>
+            <div class="daily-grid">
+              <div class="daily-cell do"><span>좋은 행동</span>${f.good}</div>
+              <div class="daily-cell avoid"><span>피할 것</span>${f.avoid}</div>
+            </div>
+            <div class="daily-meta">
+              <div><span class="key">행운의 색</span><i class="daily-swatch" style="background:${f.colorHex};"></i>${f.color}</div>
+              <div><span class="key">행운의 시간</span>${f.time}</div>
+            </div>
+            ${userHint}
+            <p class="daily-foot">오늘 자정이 지나면 새 부적이 걸리오 · 오늘의 일진 ${ganjiKr}(${ganjiHanja})</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  let dailyRenderedDate = "";
+
+  function renderDailyCards(animate = false) {
+    const slots = document.querySelectorAll(".daily-card");
+    if (!slots.length) return;
+    const state = todayFortune();
+    dailyRenderedDate = state.todayStr;
+    slots.forEach(slot => {
+      slot.innerHTML = dailyCardInnerHTML(state, animate);
+      slot.dataset.dailyDate = state.todayStr;
+      slot.dataset.dailyIdx = String(state.idx);
+    });
+    if (state.drawn && animate) {
+      // 닫힌 상태로 그린 뒤 다음 프레임에 is-open을 붙여야 3D 뒤집힘 전환이 재생됨
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          slots.forEach(slot => {
+            const stage = slot.querySelector(".daily-stage");
+            if (!stage) return;
+            stage.classList.add("is-open");
+            const front = slot.querySelector(".daily-front");
+            const back = slot.querySelector(".daily-back");
+            if (front) front.setAttribute("aria-hidden", "true");
+            if (back) back.setAttribute("aria-hidden", "false");
+          });
+        });
+      });
+    }
+  }
+
+  function drawDailyCard() {
+    const state = todayFortune();
+    if (state.drawn) return;
+    try {
+      localStorage.setItem(DAILY_DRAWN_KEY, JSON.stringify({ date: state.todayStr, idx: state.idx }));
+    } catch {}
+    renderDailyCards(true);
+    showToast(`오늘의 부적이 열렸소 — ${DAILY_GRADES[DAILY_FORTUNES[state.idx].grade].label}`);
+  }
+
   // === Paid Preview Generators (2027 월운 · 인연 · 고민 점사) ===
   const MONTHS_2027 = [
     { label: "양력 2월 (입춘·임인월)", stem: 8, branch: 2 },
@@ -2716,6 +3290,8 @@ body {
         <div class="bujeok-stamp">${name}님 맞춤 부적 · 캡처해서 지니세요</div>
       </section>
 
+      <section class="daily-card" id="dailyCardP4" aria-label="오늘의 일진 뽑기"></section>
+
       <section class="section-card affiliate-box">
         <div class="section-head">
           <h2>모자란 ${EL_NAME[primaryLack]} 기운 채우는 물건</h2>
@@ -2731,11 +3307,15 @@ body {
     step5Content.innerHTML = `
       <section class="section-card paywall-box">
         <div class="section-head">
-          <h2>자시(子時) 심층 점사 · 990원 리포트</h2>
+          <h2>자시(子時) 심층 점사</h2>
           <span class="badge-demo">${paidUnlocked ? "열람 미리보기 ON" : "유료 잠금 상태"}</span>
         </div>
+        <div class="price-banner">
+          <span class="price-opening">신년 한정 오픈가 · 3,900원</span>
+          <span class="price-sub">2027 정미년 심층 풀리포트</span>
+        </div>
         <button type="button" class="paid-toggle-btn" id="togglePaidBtn">
-          ${paidUnlocked ? "🔒 고객에게 보이는 잠금 화면으로 접어 보기" : "🔓 990원 유료 리포트 전체 미리 열어 보기"}
+          ${paidUnlocked ? "🔒 고객에게 보이는 잠금 화면으로 접어 보기" : "🔓 3,900원 리포트 전체 미리 열어 보기"}
         </button>
         ${paidUnlocked ? (() => {
           const months = buildMonths2027(r, strength);
@@ -2972,6 +3552,9 @@ body {
     // 같은 명식에서 패널을 다시 그렸을 때(유료 토글 등) 이미 받은 AI 공수를 되살림
     if (lastAiReading) applyAiReading(lastAiReading);
 
+    // 오늘의 일진 뽑기 카드(입구 · 기운/부적 페이지)도 오늘 상태로 다시 그림
+    renderDailyCards();
+
     const copyBtn = $("copySummaryBtn");
     const shareBox = $("shareSummaryBox");
     if (copyBtn && shareBox) {
@@ -3174,11 +3757,25 @@ body {
       currentQuestion = userQuestionEl.value;
       updateQuestionCount();
       userQuestionEl.focus();
+      return;
+    }
+    const dailyFlipBtn = e.target.closest("[data-daily-flip]");
+    if (dailyFlipBtn) {
+      drawDailyCard();
+      return;
+    }
+  });
+
+  // 자정이 지나 앱으로 돌아오면 새 날의 부적으로 새로 그림
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && dailyRenderedDate && dailyRenderedDate !== getKstDateStr()) {
+      renderDailyCards();
     }
   });
 
   loadInitialState();
   renderResult(false);
+  renderDailyCards();
   goToStep(1);
 })();
 </script>
