@@ -1213,14 +1213,170 @@ body {
   border: 1px solid rgba(185, 43, 36, 0.45);
 }
 
+/* ── Page 5 자동 잠금(페이월) — 자정 신당 다크 블러 오버레이 ── */
+.paywall-locked {
+  position: relative;
+  margin: 0 0 12px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(185, 43, 36, 0.5);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(185, 43, 36, 0.26) 0%, rgba(12, 9, 8, 0.97) 58%),
+    linear-gradient(180deg, #1A1210 0%, #0C0908 100%);
+  box-shadow: inset 0 1px 0 rgba(250, 241, 223, 0.06), 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.paywall-locked::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% -12%, rgba(231, 200, 103, 0.2), transparent 48%),
+    repeating-linear-gradient(90deg, rgba(250, 241, 223, 0.025) 0 1px, transparent 1px 34px);
+  z-index: 0;
+}
 .paywall-blur {
-  font-size: 13.5px;
+  position: absolute;
+  inset: 0;
+  padding: 16px 14px;
+  filter: blur(7px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow: hidden;
+}
+.paywall-blur .pw-ghost {
+  height: 13px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(243, 235, 220, 0.34), rgba(215, 180, 106, 0.16));
+}
+.paywall-blur .pw-ghost.w80 { width: 80%; }
+.paywall-blur .pw-ghost.w72 { width: 72%; }
+.paywall-blur .pw-ghost.w64 { width: 64%; }
+.paywall-blur .pw-ghost.w52 { width: 52%; }
+.paywall-blur .pw-ghost.title { height: 18px; width: 46%; background: linear-gradient(90deg, rgba(231, 200, 103, 0.5), rgba(185, 43, 36, 0.2)); }
+.paywall-blur .pw-ghost.tall { height: 44px; width: 100%; background: linear-gradient(135deg, rgba(215, 180, 106, 0.22), rgba(185, 43, 36, 0.16)); }
+.paywall-overlay {
+  position: relative;
+  z-index: 2;
+  padding: 22px 15px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(12, 9, 8, 0.34) 0%, rgba(12, 9, 8, 0.8) 36%, rgba(12, 9, 8, 0.94) 100%);
+}
+.paywall-seal {
+  align-self: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  line-height: 1;
+  background: radial-gradient(circle at 35% 30%, #C8332B, #7C1712);
+  border: 1px solid rgba(250, 241, 223, 0.35);
+  box-shadow: 0 0 0 5px rgba(185, 43, 36, 0.14), 0 8px 20px rgba(0, 0, 0, 0.55);
+  margin-bottom: 10px;
+}
+.paywall-kicker {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.paywall-title {
+  margin: 0 0 7px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #FAF1DF;
+  letter-spacing: -0.01em;
+}
+.paywall-desc {
+  margin: 0 auto 13px;
+  max-width: 420px;
+  font-size: 12.5px;
+  line-height: 1.65;
   color: var(--muted);
-  background: rgba(255,255,255,0.03);
+  word-break: keep-all;
+}
+.paywall-overlay .price-banner {
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 11px;
+  background: linear-gradient(90deg, rgba(185, 43, 36, 0.34), rgba(215, 180, 106, 0.16));
+  box-shadow: inset 0 1px 0 rgba(250, 241, 223, 0.08);
+}
+.paywall-overlay .price-opening { font-size: 18px; }
+.paywall-pay-btn {
+  margin-top: 0;
+  min-height: 54px;
+  font-size: 16.5px;
+  letter-spacing: 0.01em;
+}
+.paywall-pay-notice {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px dashed var(--line-strong);
+  background: rgba(215, 180, 106, 0.08);
+  color: #EFE2CC;
+  font-size: 12.5px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.paywall-unlock-row {
+  display: flex;
+  gap: 7px;
+  margin-top: 13px;
+}
+.paywall-unlock-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 12px;
   border-radius: 7px;
-  padding: 12px;
-  margin-bottom: 12px;
-  line-height: 1.75;
+  border: 1px solid var(--line-strong);
+  background: #0F0B0A;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  outline: none;
+}
+.paywall-unlock-row input:focus { border-color: var(--gold); }
+.paywall-unlock-row input::placeholder { color: rgba(179, 164, 146, 0.7); letter-spacing: 0; }
+.paywall-unlock-row .btn-secondary {
+  flex: 0 0 auto;
+  min-width: 92px;
+  min-height: 46px;
+  padding: 0 14px;
+}
+.paywall-unlock-row .btn-secondary:disabled { opacity: 0.55; cursor: default; }
+.paywall-unlock-msg {
+  min-height: 18px;
+  margin-top: 7px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #F5A39C;
+  word-break: keep-all;
+}
+.paywall-unlock-msg.is-ok { color: #9ED6A8; }
+.paywall-note {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: rgba(179, 164, 146, 0.9);
+  word-break: keep-all;
 }
 
 .btn-row {
@@ -3938,6 +4094,54 @@ body {
   // === 신년 오픈 3일 무료 이벤트 카운트다운 ===
   const FREE_EVENT_END_MS = new Date("2027-01-05T00:00:00+09:00").getTime();
 
+  // === 유료 잠금(2027-01-05 00:00 KST 자동 전환) · 결제/열람 코드 ===
+  const PAYWALL_AT_MS = new Date("2027-01-05T00:00:00+09:00").getTime();
+  const UNLOCK_TOKEN_KEY = "saju_unlock_token";
+  const PAYMENT_URL = ""; // 비워 두면 /api/config 의 env.PAYMENT_URL 값을 사용합니다.
+  let runtimePaymentUrl = "";
+  let previewLocked = false; // 무료 이벤트 기간 중 잠금 화면 미리보기용
+  let paywallActive = Date.now() >= PAYWALL_AT_MS;
+
+  function hasUnlockToken() {
+    try {
+      const t = (localStorage.getItem(UNLOCK_TOKEN_KEY) || "").trim();
+      return /^\d+-[A-Za-z0-9]+$/.test(t);
+    } catch { return false; }
+  }
+
+  function computePaidUnlocked() {
+    paywallActive = Date.now() >= PAYWALL_AT_MS;
+    if (hasUnlockToken()) return true;
+    if (paywallActive) return false;
+    return !previewLocked;
+  }
+
+  function getPaymentUrl() {
+    if (runtimePaymentUrl) return runtimePaymentUrl;
+    return /^https?:\/\//i.test(PAYMENT_URL) ? PAYMENT_URL : "";
+  }
+
+  // /api/config 를 로드 시 한 번 조용히 읽어 env.PAYMENT_URL 을 반영
+  async function loadPublicConfig() {
+    try {
+      const res = await fetch("/api/config", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || data.ok !== true) return;
+      const pay = typeof data.paymentUrl === "string" ? data.paymentUrl.trim() : "";
+      if (/^https?:\/\//i.test(pay)) runtimePaymentUrl = pay;
+    } catch {}
+  }
+
+  function syncPaywallClock() {
+    const nowActive = Date.now() >= PAYWALL_AT_MS;
+    if (nowActive !== paywallActive) {
+      paywallActive = nowActive;
+      if (lastComputed) renderResult(false);
+    }
+  }
+
+
   function updateFreeEventBanners() {
     const left = FREE_EVENT_END_MS - Date.now();
     const active = left > 0;
@@ -4286,20 +4490,25 @@ body {
       <section class="daily-card" id="dailyCardP4" aria-label="오늘의 일진 뽑기"></section>
     `;
 
+    paidUnlocked = computePaidUnlocked();
+    const paywallNow = paywallActive;
+
     step5Content.innerHTML = `
       <section class="section-card paywall-box">
         <div class="section-head">
           <h2>자시(子時) 심층 점사</h2>
-          <span class="badge-demo">${paidUnlocked ? "열람 미리보기 ON" : "유료 잠금 상태"}</span>
+          <span class="badge-demo">${paidUnlocked ? (paywallNow ? "열람 인증 완료" : "3일 무료 개방 중") : "유료 잠금 상태"}</span>
         </div>
         <div class="free-event-banner" data-free-event role="status" aria-live="polite"></div>
+        ${paidUnlocked ? `
         <div class="price-banner">
           <span class="price-opening">신년 한정 오픈가 · 3,900원</span>
-          <span class="price-sub">3일 무료 이벤트 기간 중 전체 열람 가능 (1/4 마감 후 3,900원 전환 예정)</span>
-        </div>
+          <span class="price-sub">${paywallNow ? "열람 코드 인증 완료 · 2027 심층 점사 전체 열람 중" : "3일 무료 이벤트 기간 중 전체 열람 가능 (1/4 마감 후 3,900원 전환 예정)"}</span>
+        </div>` : ""}
+        ${!paywallNow ? `
         <button type="button" class="paid-toggle-btn" id="togglePaidBtn">
           ${paidUnlocked ? "🔒 고객에게 보이는 잠금 화면으로 접어 보기" : "🔓 3,900원 리포트 전체 미리 열어 보기"}
-        </button>
+        </button>` : ""}
         ${paidUnlocked ? (() => {
           const months = buildMonths2027(r, strength);
           const match = buildRelationsMatch(r, strength);
@@ -4385,11 +4594,35 @@ body {
             </div>
           `;
         })() : `
-          <div class="paywall-blur">
-            🔒 2027년 1월~12월 월별 삼재·충·합 달력<br>
-            🔒 반드시 거리를 두어야 할 띠·인연 유형<br>
-            🔒 분기별 4계절 흐름과 2027 개운 행동 3가지<br>
-            🔒 묻고 싶은 한 가지 고민에 대한 신당 맞춤 공수
+          <div class="paywall-locked" id="paywallLocked">
+            <div class="paywall-blur" aria-hidden="true">
+              <div class="pw-ghost title"></div>
+              <div class="pw-ghost w80"></div>
+              <div class="pw-ghost w64"></div>
+              <div class="pw-ghost tall"></div>
+              <div class="pw-ghost w72"></div>
+              <div class="pw-ghost w52"></div>
+              <div class="pw-ghost w80"></div>
+              <div class="pw-ghost w64"></div>
+              <div class="pw-ghost tall"></div>
+            </div>
+            <div class="paywall-overlay">
+              <div class="paywall-seal" aria-hidden="true">🔒</div>
+              <div class="paywall-kicker">자시(子時) 심층 점사</div>
+              <h3 class="paywall-title">자시 심층 점사<br>열람 코드로 열립니다</h3>
+              <p class="paywall-desc">1:1 고민 직답 · 4계절 흐름 · 개운 행동 3가지 · 12개월 월운</p>
+              <div class="price-banner">
+                <span class="price-opening">신년 한정 오픈가 · 3,900원</span>
+              </div>
+              <button type="button" class="btn-primary paywall-pay-btn" id="paywallPayBtn">💳 3,900원 결제하고 열람 코드 받기</button>
+              <div class="paywall-pay-notice" id="paywallPayNotice" role="status" style="display:none;"></div>
+              <div class="paywall-unlock-row">
+                <input id="unlockCodeInput" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="열람 코드 입력" aria-label="열람 코드 입력">
+                <button type="button" class="btn-secondary" id="unlockCodeBtn">해제하기</button>
+              </div>
+              <div class="paywall-unlock-msg" id="paywallUnlockMsg" role="status" aria-live="polite"></div>
+              <p class="paywall-note">결제 즉시 알림톡·이메일로 열람 코드가 자동 발송됩니다.</p>
+            </div>
           </div>
         `}
         <div id="shareSummaryBox" style="display:none; margin:0 0 12px; background:#0F0B0A; border:1px solid var(--line); border-radius:7px; padding:11px; font-size:13px; color:var(--ink); white-space:pre-line; user-select:text; -webkit-user-select:text;"></div>
@@ -4510,8 +4743,74 @@ body {
     const togglePaidBtn = $("togglePaidBtn");
     if (togglePaidBtn) {
       togglePaidBtn.addEventListener("click", () => {
-        paidUnlocked = !paidUnlocked;
+        previewLocked = !previewLocked;
         renderResult(false);
+      });
+    }
+
+    const paywallPayBtn = $("paywallPayBtn");
+    const paywallPayNotice = $("paywallPayNotice");
+    const unlockCodeInput = $("unlockCodeInput");
+    const unlockCodeBtn = $("unlockCodeBtn");
+    const paywallUnlockMsg = $("paywallUnlockMsg");
+
+    if (paywallPayBtn) {
+      paywallPayBtn.addEventListener("click", () => {
+        const url = getPaymentUrl();
+        if (url) {
+          window.open(url, "_blank", "noopener,noreferrer");
+          return;
+        }
+        if (paywallPayNotice) {
+          paywallPayNotice.textContent = "결제 링크 연결 준비 중입니다.";
+          paywallPayNotice.style.display = "block";
+        }
+      });
+    }
+
+    async function submitUnlockCode() {
+      if (!unlockCodeInput || !unlockCodeBtn) return;
+      const code = (unlockCodeInput.value || "").trim();
+      if (paywallUnlockMsg) {
+        paywallUnlockMsg.textContent = "";
+        paywallUnlockMsg.classList.remove("is-ok");
+      }
+      if (!code) {
+        if (paywallUnlockMsg) paywallUnlockMsg.textContent = "열람 코드를 입력해 주세요.";
+        unlockCodeInput.focus();
+        return;
+      }
+      unlockCodeBtn.disabled = true;
+      const prevLabel = unlockCodeBtn.textContent;
+      unlockCodeBtn.textContent = "확인 중…";
+      try {
+        const res = await fetch("/api/unlock", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code })
+        });
+        let data = null;
+        try { data = await res.json(); } catch {}
+        if (res.ok && data && data.ok && typeof data.token === "string" && data.token) {
+          try { localStorage.setItem(UNLOCK_TOKEN_KEY, data.token); } catch {}
+          showToast("열람 코드 확인 완료 · 심층 점사가 열렸소");
+          renderResult(false);
+          return;
+        }
+        if (paywallUnlockMsg) paywallUnlockMsg.textContent = (data && data.error) || "열람 코드가 맞지 않습니다. 다시 확인해 주세요.";
+      } catch {
+        if (paywallUnlockMsg) paywallUnlockMsg.textContent = "열람 코드 확인에 실패했소. 잠시 후 다시 시도해 주세요.";
+      } finally {
+        if (unlockCodeBtn.isConnected) {
+          unlockCodeBtn.disabled = false;
+          unlockCodeBtn.textContent = prevLabel;
+        }
+      }
+    }
+    if (unlockCodeBtn) unlockCodeBtn.addEventListener("click", submitUnlockCode);
+    if (unlockCodeInput) {
+      unlockCodeInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); submitUnlockCode(); }
       });
     }
 
@@ -5769,13 +6068,15 @@ body {
     }
   });
 
-  // === 새 방문 초기화: 개인 입력·최근 명식·궁합 저장값을 지우고 오늘의 일진 뽑기만 유지 ===
+  // === 새 방문 초기화: 개인 입력·최근 명식·궁합 저장값을 지우고
+  //     오늘의 일진 뽑기(saju_daily_drawn)와 결제 열람 토큰(saju_unlock_token)만 유지 ===
   function resetVisitorDataOnLoad() {
     try {
+      const keep = [DAILY_DRAWN_KEY, UNLOCK_TOKEN_KEY];
       const stale = [];
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (!key || key === DAILY_DRAWN_KEY) continue;
+        if (!key || keep.indexOf(key) !== -1) continue;
         if (key.indexOf("saju_") === 0) stale.push(key);
       }
       stale.forEach((key) => localStorage.removeItem(key));
@@ -5786,8 +6087,13 @@ body {
   loadInitialState();
   loadCompatState();
   renderDailyCards();
+  paidUnlocked = computePaidUnlocked();
+  loadPublicConfig();
   updateFreeEventBanners();
-  setInterval(updateFreeEventBanners, 1000);
+  setInterval(() => {
+    updateFreeEventBanners();
+    syncPaywallClock();
+  }, 1000);
   goToStep(1);
 })();
 </script>

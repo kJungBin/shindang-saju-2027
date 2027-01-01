@@ -18,6 +18,8 @@
    - `GEMINI_API_KEY` (Secret, 필수): 1번에서 발급받은 키. **이 파일이나 저장소에 절대 적지 마세요.**
    - `GEMINI_MODEL` (선택): 기본값 `gemini-3.5-flash-lite`
    - `DAILY_LIMIT_PER_IP` (선택): 기본값 `8` (하루 1인 무료 요청 상한)
+   - `UNLOCK_CODE` (Secret, 선택): 결제 후 발송하는 열람 코드. 2027-01-05 00:00 KST 자동 유료 잠금 전환 후 `POST /api/unlock` 검증에 사용됩니다. 미설정 시 `503`을 반환합니다.
+   - `PAYMENT_URL` (선택): 3,900원 결제 페이지 URL(http/https). `GET /api/config`로 프론트에 전달되며, 코드 수정 없이 Cloudflare Dashboard에서 바꿀 수 있습니다.
 5. **Retry deployment**(또는 새 커밋 푸시)하면 `https://shindang-saju-2027.<서브도메인>.workers.dev` 주소로 열립니다.
    - 정적 파일(`index.html`, `shrine.jpg`, `bg-eerie.mp3`)은 `ASSETS` 바인딩으로 그대로 서빙되고, `POST /api/reading`만 Worker가 처리합니다.
 
@@ -26,4 +28,6 @@
 - API 키가 아직 없어도 `index.html`은 기본 계산 풀이를 안전하게 보여 주도록 설계되어 있습니다.
 
 ## 수익화 연결 포인트
-- 유료 `3,900원 리포트`는 사업자등록 + PG 심사(토스페이먼츠 등 약 3~4주) 완료 후 결제 검증 로직을 붙이면 됩니다.
+- Page 5 `자시 심층 점사`는 `2027-01-05T00:00:00+09:00`(KST)부터 자동으로 잠깁니다. 결제 후 받은 열람 코드를 `POST /api/unlock`으로 검증하면 `localStorage["saju_unlock_token"]`에 토큰이 저장되어 잠금이 해제됩니다.
+- 유료 `3,900원 리포트`는 사업자등록 + PG 심사(토스페이먼츠 등 약 3~4주) 완료 후 결제 검증 로직을 붙이면 됩니다. 결제 링크는 `PAYMENT_URL` 환경변수로 연결합니다.
+- 공개 설정 확인: `GET /api/config` → `{ ok, paymentUrl, paywallAt, unlockConfigured }` (UNLOCK_CODE 원문은 절대 반환하지 않음).

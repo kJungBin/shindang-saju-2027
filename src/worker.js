@@ -3,12 +3,18 @@
 // - OPTIONS /api/reading     -> 204
 // - POST /api/compatibility  -> Gemini 두 사람 궁합 풀이 (명식 교차 작용 + 관계 유형 + 1줄 고민 직답)
 // - OPTIONS /api/compatibility -> 204
+// - POST /api/unlock         -> 유료 열람 코드 검증 (성공 시 stateless 열람 토큰 반환, IP당 하루 15회 제한)
+// - OPTIONS /api/unlock      -> 204
+// - GET /api/config          -> 공개 설정 (paymentUrl / paywallAt / unlockConfigured, UNLOCK_CODE 비노출)
+// - OPTIONS /api/config      -> 204
 // - 그 외 모든 요청           -> env.ASSETS (public/ 정적 에셋) 로 전달
 //
 // 환경변수 (Cloudflare Dashboard -> Workers -> Settings -> Variables and Secrets):
 //   GEMINI_API_KEY (Secret, 필수)
 //   GEMINI_MODEL (선택, 기본값 "gemini-3.5-flash-lite")
 //   DAILY_LIMIT_PER_IP (선택, 기본값 8)
+//   UNLOCK_CODE (Secret, 선택) — 결제 후 발송되는 열람 코드. 미설정 시 /api/unlock 이 503
+//   PAYMENT_URL (선택) — 3,900원 결제 페이지 URL. /api/config 로 프론트에 전달
 
 const RATE_BUCKET = new Map();
 const RESULT_CACHE = new Map();
@@ -197,15 +203,70 @@ function jsonResp(obj, status = 200) {
   });
 }
 
-function checkRateLimit(ip, limit) {
+function checkRateLimit(ip, limit, scope = "") {
   const day = new Date().toISOString().slice(0, 10);
-  const key = `${ip}|${day}`;
+  const key = `${scope ? scope + "|" : ""}${ip}|${day}`;
   const count = RATE_BUCKET.get(key) || 0;
   if (count >= limit) return false;
   RATE_BUCKET.set(key, count + 1);
   // Keep memory small
   if (RATE_BUCKET.size > 2000) RATE_BUCKET.clear();
   return true;
+}
+
+// ── 유료 잠금(2027-01-05 00:00 KST 자동 전환) · 열람 코드 검증 ──
+const PAYWALL_AT = "2027-01-05T00:00:00+09:00";
+const UNLOCK_ATTEMPTS_PER_IP_DAY = 15;
+
+function kstDayTag() {
+  // KST 기준 YYYYMMDD (stateless 토큰의 날짜 꼬리표)
+  const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10).replace(/-/g, "");
+}
+
+async function handleUnlock(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResp({ ok: false, error: "잘못된 요청 형식입니다." }, 400);
+  }
+
+  const code = body && typeof body.code === "string" ? body.code.trim() : "";
+  if (!code) {
+    return jsonResp({ ok: false, error: "열람 코드를 입력해 주세요." }, 400);
+  }
+
+  // 무차별 대입 방지: IP당 하루 15회 (다른 API와 RATE_BUCKET 저장소는 공유하되 키는 분리)
+  const ip = request.headers.get("CF-Connecting-IP") || "local";
+  if (!checkRateLimit(ip, UNLOCK_ATTEMPTS_PER_IP_DAY, "unlock")) {
+    return jsonResp({ ok: false, error: "열람 코드 시도 횟수를 초과했습니다. 내일 다시 시도해 주세요." }, 429);
+  }
+
+  const expected = String(env.UNLOCK_CODE || "").trim();
+  if (!expected) {
+    return jsonResp({ ok: false, error: "결제 열람 코드가 아직 설정되지 않았습니다." }, 503);
+  }
+
+  if (code.toUpperCase() !== expected.toUpperCase()) {
+    return jsonResp({ ok: false, error: "열람 코드가 맞지 않습니다. 다시 확인해 주세요." }, 401);
+  }
+
+  // 외부 DB 없이 검증 가능한 간단한 stateless 토큰 (코드 원문은 담지 않음)
+  const token = `${expected.length}-${kstDayTag()}`;
+  return jsonResp({ ok: true, unlocked: true, token });
+}
+
+function handleConfig(env) {
+  const rawPay = String(env.PAYMENT_URL || "").trim();
+  // http(s) URL만 공개 (javascript: 등 위험한 스킴 차단)
+  const paymentUrl = /^https?:\/\//i.test(rawPay) ? rawPay : "";
+  return jsonResp({
+    ok: true,
+    paymentUrl,
+    paywallAt: PAYWALL_AT,
+    unlockConfigured: Boolean(String(env.UNLOCK_CODE || "").trim())
+  });
 }
 
 // 모델이 가끔 감싸는 마크다운 코드 펜스나 앞뒤 잡문을 걷어내고 JSON을 안전하게 파싱
@@ -591,6 +652,34 @@ export default {
         status: 204,
         headers: {
           "Allow": "POST, OPTIONS",
+          "Cache-Control": "no-store"
+        }
+      });
+    }
+
+    if (url.pathname === "/api/unlock" && request.method === "POST") {
+      return handleUnlock(request, env);
+    }
+
+    if (url.pathname === "/api/unlock" && request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Allow": "POST, OPTIONS",
+          "Cache-Control": "no-store"
+        }
+      });
+    }
+
+    if (url.pathname === "/api/config" && request.method === "GET") {
+      return handleConfig(env);
+    }
+
+    if (url.pathname === "/api/config" && request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Allow": "GET, OPTIONS",
           "Cache-Control": "no-store"
         }
       });
