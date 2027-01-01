@@ -5556,7 +5556,7 @@ body {
     });
 
     // 좋은 합·보완 요약
-    const goodLabels = [...data.cross.good, ...data.cross.elements].map(x => x.label.replace(/^(천간합|육합|삼합|반합|오행 보완|용신 보완)\s*/, "")).slice(0, 3);
+    const goodLabels = [...data.cross.good, ...data.cross.elements].map(x => x.label.replace(/^(천간합|육합|삼합|반합|오행 보완|용신 보완)\s*(·\s*)?/, "")).slice(0, 3);
     if (goodLabels.length) {
       ctx.fillStyle = "#5C0F0B";
       imgSetFont(ctx, 28, 700, IMG_FONT_DISPLAY);
