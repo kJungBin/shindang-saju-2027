@@ -973,6 +973,42 @@ body {
   padding-top: 7px;
 }
 
+/* 1-tap talisman PNG save buttons */
+.save-img-btn {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(215, 180, 106, 0.72);
+  background: linear-gradient(180deg, rgba(215, 180, 106, 0.28) 0%, rgba(185, 43, 36, 0.46) 100%);
+  color: #FAF1DF;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+.save-img-btn:active { transform: scale(0.985); }
+
+.daily-save-btn {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 7px;
+  border: 1px solid rgba(215, 180, 106, 0.68);
+  background: linear-gradient(180deg, rgba(215, 180, 106, 0.22), rgba(185, 43, 36, 0.36));
+  color: #FAF1DF;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.daily-save-btn:active { transform: scale(0.98); }
+
 /* Affiliate & Paywall */
 .affiliate-box {
   border: 1px dashed var(--line-strong);
@@ -2787,6 +2823,7 @@ body {
               <div><span class="key">행운의 시간</span>${f.time}</div>
             </div>
             ${userHint}
+            <button type="button" class="daily-save-btn" data-save-daily>📸 오늘의 부적 저장하기</button>
             <p class="daily-foot">오늘 자정이 지나면 새 부적이 걸리오 · 오늘의 일진 ${ganjiKr}(${ganjiHanja})</p>
           </div>
         </div>
@@ -2832,6 +2869,655 @@ body {
     } catch {}
     renderDailyCards(true);
     showToast(`오늘의 부적이 열렸소 — ${DAILY_GRADES[DAILY_FORTUNES[state.idx].grade].label}`);
+  }
+
+  // === 1-tap 부적 이미지 저장 (1080×1920 PNG, 100% client-side canvas) ===
+  const SITE_HOST = "shindang-saju-2027.qkrwjdqls4512.workers.dev";
+  const IMG_W = 1080;
+  const IMG_H = 1920;
+  const IMG_FONT_DISPLAY = '"Hahmlet", "Noto Serif KR", "Noto Serif CJK KR", Georgia, serif';
+  const IMG_FONT_BRUSH = '"Nanum Brush Script", "Hahmlet", "Noto Serif KR", "Noto Serif CJK KR", serif';
+  const IMG_FONT_BODY = '"Pretendard", "Noto Sans KR", "Noto Sans CJK KR", -apple-system, sans-serif';
+
+  function imgRand(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function imgRoundRect(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function imgSetFont(ctx, size, weight, family) {
+    ctx.font = `${weight || 400} ${size}px ${family || IMG_FONT_BODY}`;
+  }
+
+  function imgFitFontSize(ctx, text, maxWidth, startSize, weight, family, minSize) {
+    let s = startSize;
+    const floor = minSize || 18;
+    while (s > floor) {
+      imgSetFont(ctx, s, weight, family);
+      if (ctx.measureText(text).width <= maxWidth) break;
+      s -= 2;
+    }
+    imgSetFont(ctx, s, weight, family);
+    return s;
+  }
+
+  function imgWrapLines(ctx, text, maxWidth) {
+    const lines = [];
+    String(text == null ? "" : text).split("\n").forEach(par => {
+      const words = par.split(/\s+/).filter(Boolean);
+      if (!words.length) { lines.push(""); return; }
+      let cur = "";
+      const flush = () => { if (cur) { lines.push(cur); cur = ""; } };
+      words.forEach(word => {
+        const next = cur ? cur + " " + word : word;
+        if (ctx.measureText(next).width <= maxWidth) { cur = next; return; }
+        flush();
+        if (ctx.measureText(word).width <= maxWidth) { cur = word; return; }
+        Array.from(word).forEach(ch => {
+          if (cur && ctx.measureText(cur + ch).width > maxWidth) flush();
+          cur += ch;
+        });
+      });
+      flush();
+    });
+    return lines.length ? lines : [""];
+  }
+
+  function imgSpacedWidth(ctx, text, spacing) {
+    const chars = Array.from(text);
+    let w = 0;
+    chars.forEach((ch, i) => { w += ctx.measureText(ch).width + (i < chars.length - 1 ? spacing : 0); });
+    return w;
+  }
+
+  function imgDrawSpaced(ctx, text, x, y, spacing, align) {
+    const chars = Array.from(text);
+    const total = imgSpacedWidth(ctx, text, spacing);
+    let cur = align === "left" ? x : align === "right" ? x - total : x - total / 2;
+    const prevAlign = ctx.textAlign;
+    ctx.textAlign = "left";
+    chars.forEach(ch => {
+      ctx.fillText(ch, cur, y);
+      cur += ctx.measureText(ch).width + spacing;
+    });
+    ctx.textAlign = prevAlign;
+  }
+
+  function drawShrineBackdrop(ctx, seed) {
+    ctx.fillStyle = "#0C0908";
+    ctx.fillRect(0, 0, IMG_W, IMG_H);
+    let g = ctx.createRadialGradient(IMG_W / 2, 240, 40, IMG_W / 2, 560, 1150);
+    g.addColorStop(0, "rgba(185, 43, 36, 0.42)");
+    g.addColorStop(0.55, "rgba(185, 43, 36, 0.10)");
+    g.addColorStop(1, "rgba(12, 9, 8, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, IMG_W, IMG_H);
+    g = ctx.createRadialGradient(IMG_W / 2, IMG_H, 60, IMG_W / 2, IMG_H - 180, 900);
+    g.addColorStop(0, "rgba(215, 180, 106, 0.16)");
+    g.addColorStop(1, "rgba(12, 9, 8, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, IMG_W, IMG_H);
+    const rnd = imgRand(seed);
+    for (let i = 0; i < 70; i++) {
+      const x = rnd() * IMG_W, y = rnd() * IMG_H, r = 1 + rnd() * 2.2;
+      ctx.fillStyle = `rgba(231, 200, 103, ${(0.03 + rnd() * 0.05).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const fg = ctx.createLinearGradient(0, 0, IMG_W, IMG_H);
+    fg.addColorStop(0, "#C3322A");
+    fg.addColorStop(0.5, "#7A1A15");
+    fg.addColorStop(1, "#B92B24");
+    ctx.strokeStyle = fg;
+    ctx.lineWidth = 12;
+    ctx.strokeRect(34, 34, IMG_W - 68, IMG_H - 68);
+    ctx.strokeStyle = "rgba(215, 180, 106, 0.62)";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(56, 56, IMG_W - 112, IMG_H - 112);
+  }
+
+  function drawHanjiPaper(ctx, x, y, w, h, seed) {
+    ctx.save();
+    ctx.shadowColor = "rgba(0, 0, 0, 0.68)";
+    ctx.shadowBlur = 44;
+    ctx.shadowOffsetY = 16;
+    imgRoundRect(ctx, x, y, w, h, 16);
+    const g = ctx.createLinearGradient(0, y, 0, y + h);
+    g.addColorStop(0, "#F7E192");
+    g.addColorStop(0.45, "#EDD070");
+    g.addColorStop(1, "#D9B450");
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    imgRoundRect(ctx, x, y, w, h, 16);
+    ctx.clip();
+    const rg = ctx.createRadialGradient(x + w / 2, y + h * 0.16, 30, x + w / 2, y + h * 0.3, w * 0.9);
+    rg.addColorStop(0, "rgba(255, 249, 214, 0.55)");
+    rg.addColorStop(0.6, "rgba(255, 245, 200, 0.10)");
+    rg.addColorStop(1, "rgba(180, 130, 40, 0.08)");
+    ctx.fillStyle = rg;
+    ctx.fillRect(x, y, w, h);
+    const rnd = imgRand(seed);
+    for (let i = 0; i < 120; i++) {
+      const fx = x + rnd() * w, fy = y + rnd() * h;
+      const len = 24 + rnd() * 90;
+      const ang = (rnd() - 0.5) * 0.5;
+      ctx.strokeStyle = rnd() > 0.5 ? "rgba(120, 82, 22, 0.07)" : "rgba(255, 250, 224, 0.16)";
+      ctx.lineWidth = 1 + rnd() * 1.6;
+      ctx.beginPath();
+      ctx.moveTo(fx, fy);
+      ctx.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len);
+      ctx.stroke();
+    }
+    const eg = ctx.createLinearGradient(x, y, x, y + h);
+    eg.addColorStop(0, "rgba(120, 80, 20, 0.12)");
+    eg.addColorStop(0.08, "rgba(120, 80, 20, 0)");
+    eg.addColorStop(0.92, "rgba(120, 80, 20, 0)");
+    eg.addColorStop(1, "rgba(120, 80, 20, 0.16)");
+    ctx.fillStyle = eg;
+    ctx.fillRect(x, y, w, h);
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = "#8E1A14";
+    ctx.lineWidth = 6;
+    imgRoundRect(ctx, x + 2, y + 2, w - 4, h - 4, 14);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(142, 26, 20, 0.55)";
+    ctx.lineWidth = 2;
+    imgRoundRect(ctx, x + 16, y + 16, w - 32, h - 32, 8);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawImageFooter(ctx, subtitle) {
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(215, 180, 106, 0.85)";
+    imgSetFont(ctx, 26, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "神 堂 · 2027 정 미 년 사 주", IMG_W / 2, 1700, 5, "center");
+    ctx.strokeStyle = "rgba(215, 180, 106, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(350, 1742);
+    ctx.lineTo(730, 1742);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(243, 235, 220, 0.82)";
+    imgSetFont(ctx, 31, 600, IMG_FONT_BODY);
+    ctx.fillText(SITE_HOST, IMG_W / 2, 1794);
+    ctx.fillStyle = "rgba(179, 164, 146, 0.9)";
+    imgSetFont(ctx, 24, 600, IMG_FONT_BODY);
+    ctx.fillText(subtitle || "", IMG_W / 2, 1846);
+    ctx.restore();
+  }
+
+  function getBujeokImageData() {
+    const c = lastComputed;
+    const name = (userNameEl && userNameEl.value ? userNameEl.value.trim() : "") || "그대";
+    const strength = c ? c.strength : { yongsinEl: "earth", label: "중화(中和·균형)" };
+    const r = c ? c.r : null;
+    const yEl = strength.yongsinEl;
+    const bujeok = BUJEOK_BY_EL[yEl] || BUJEOK_BY_EL.earth;
+    const aiQuote = lastAiReading && typeof lastAiReading.quote === "string" ? lastAiReading.quote.trim() : "";
+    const quote = aiQuote || (r ? ORACLE_2027[r.year2027God].quote : "한 해의 기운은 스스로 세우는 자에게 모이오.");
+    let pillars = "";
+    let dayMaster = "";
+    if (r) {
+      const parts = [];
+      parts.push(`${STEMS_H[r.yStem]}${BRANCHES_H[r.yBranch]}`);
+      parts.push(`${STEMS_H[r.mStem]}${BRANCHES_H[r.mBranch]}`);
+      parts.push(`${STEMS_H[r.dStem]}${BRANCHES_H[r.dBranch]}`);
+      if (r.hStem != null && r.hBranch != null) parts.push(`${STEMS_H[r.hStem]}${BRANCHES_H[r.hBranch]}`);
+      pillars = parts.join(" ");
+      dayMaster = `일주 ${STEMS_H[r.dStem]}${BRANCHES_H[r.dBranch]} · ${STEMS[r.dStem]}${EL_NAME[STEM_EL[r.dStem]]} 일간`;
+    }
+    return { name, strength, yEl, bujeok, quote, pillars, dayMaster };
+  }
+
+  function renderBujeokCanvas() {
+    const data = getBujeokImageData();
+    const canvas = document.createElement("canvas");
+    canvas.width = IMG_W;
+    canvas.height = IMG_H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("no 2d context");
+
+    drawShrineBackdrop(ctx, 20270101);
+
+    const PX = 92, PY = 96, PW = IMG_W - PX * 2, PH = 1528;
+    drawHanjiPaper(ctx, PX, PY, PW, PH, 77001);
+
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "center";
+
+    // 상단 머리글
+    ctx.fillStyle = "#7A140F";
+    imgSetFont(ctx, 34, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "神 堂 · 丁 未 年 護 身 符", IMG_W / 2, 178, 8, "center");
+    ctx.strokeStyle = "rgba(142, 26, 20, 0.5)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(180, 222);
+    ctx.lineTo(900, 222);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(IMG_W / 2, 222);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = "#8E1A14";
+    ctx.fillRect(-7, -7, 14, 14);
+    ctx.restore();
+
+    // 왼쪽 세로 부적 글자 기둥
+    const colX = 152, colY = 264, colW = 262, colH = 760;
+    ctx.save();
+    imgRoundRect(ctx, colX, colY, colW, colH, 10);
+    ctx.fillStyle = "rgba(142, 26, 20, 0.06)";
+    ctx.fill();
+    ctx.strokeStyle = "#8E1A14";
+    ctx.lineWidth = 6;
+    ctx.stroke();
+    imgRoundRect(ctx, colX + 12, colY + 12, colW - 24, colH - 24, 6);
+    ctx.strokeStyle = "rgba(142, 26, 20, 0.55)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    const glyphChars = Array.from(data.bujeok.hanja || "護身符");
+    const slotH = (colH - 40) / Math.max(glyphChars.length, 1);
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    glyphChars.forEach((ch, i) => {
+      const cy = colY + 20 + slotH * (i + 0.5);
+      const gs = Math.min(196, Math.round(slotH * 0.86));
+      imgSetFont(ctx, gs, 700, IMG_FONT_BRUSH);
+      ctx.shadowColor = "rgba(255, 240, 190, 0.65)";
+      ctx.shadowBlur = 2;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = "#A41C14";
+      ctx.fillText(ch, colX + colW / 2, cy + 4);
+    });
+    ctx.restore();
+
+    // 오른쪽 정보 블록
+    const rx = 478, rw = 432, rcx = rx + rw / 2;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#7A140F";
+    imgSetFont(ctx, 40, 700, IMG_FONT_DISPLAY);
+    ctx.fillText("2027 丁未年", rcx, 330);
+
+    ctx.fillStyle = "#2B1512";
+    const nameText = `${data.name}님`;
+    imgFitFontSize(ctx, nameText, rw - 10, 66, 800, IMG_FONT_DISPLAY, 34);
+    ctx.fillText(nameText, rcx, 408);
+
+    ctx.fillStyle = "#6A2A1C";
+    const dmText = data.dayMaster || "정미년 맞춤 부적";
+    imgFitFontSize(ctx, dmText, rw - 6, 26, 700, IMG_FONT_DISPLAY, 18);
+    imgDrawSpaced(ctx, dmText, rcx, 456, 2, "center");
+
+    ctx.strokeStyle = "rgba(142, 26, 20, 0.4)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(rx + 30, 488);
+    ctx.lineTo(rx + rw - 30, 488);
+    ctx.stroke();
+
+    // 한 줄 공수(quote) — 크기 자동 조절
+    const quoteText = `“${data.quote}”`;
+    let qSize = 54;
+    let qLines = [];
+    let qLineH = 0;
+    for (; qSize >= 34; qSize -= 4) {
+      imgSetFont(ctx, qSize, 700, IMG_FONT_BRUSH);
+      qLines = imgWrapLines(ctx, quoteText, rw);
+      qLineH = Math.round(qSize * 1.32);
+      if (qLines.length * qLineH <= 250) break;
+    }
+    if (qLines.length * qLineH > 250) {
+      const maxLines = Math.max(1, Math.floor(250 / qLineH));
+      qLines = qLines.slice(0, maxLines);
+      qLines[maxLines - 1] = qLines[maxLines - 1].slice(0, -1) + "…";
+      imgSetFont(ctx, qSize, 700, IMG_FONT_BRUSH);
+    }
+    ctx.fillStyle = "#3A0E0A";
+    const qBlockH = qLines.length * qLineH;
+    const qStart = 512 + Math.max(0, Math.round((250 - qBlockH) / 2));
+    qLines.forEach((ln, i) => {
+      ctx.fillText(ln, rcx, qStart + i * qLineH + qLineH / 2);
+    });
+
+    // 丁未年 護身符 인장
+    ctx.save();
+    ctx.translate(rcx, 902);
+    ctx.rotate(-0.06);
+    const sw = 208, sh = 214;
+    ctx.shadowColor = "rgba(120, 20, 16, 0.35)";
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
+    imgRoundRect(ctx, -sw / 2, -sh / 2, sw, sh, 12);
+    ctx.fillStyle = "#B92B24";
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    imgRoundRect(ctx, -sw / 2 + 8, -sh / 2 + 8, sw - 16, sh - 16, 8);
+    ctx.strokeStyle = "rgba(250, 241, 223, 0.85)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#FAF1DF";
+    imgSetFont(ctx, 48, 800, IMG_FONT_DISPLAY);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ["丁", "未", "年"].forEach((ch, i) => ctx.fillText(ch, 42, -62 + i * 62));
+    ["護", "身", "符"].forEach((ch, i) => ctx.fillText(ch, -42, -62 + i * 62));
+    ctx.restore();
+
+    // 구분선
+    ctx.strokeStyle = "rgba(142, 26, 20, 0.45)";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([12, 10]);
+    ctx.beginPath();
+    ctx.moveTo(170, 1062);
+    ctx.lineTo(910, 1062);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 처방 부적
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#7A140F";
+    imgSetFont(ctx, 28, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "맞 춤 처 방 부 적", IMG_W / 2, 1112, 6, "center");
+
+    ctx.fillStyle = "#4A0F0B";
+    imgFitFontSize(ctx, data.bujeok.title, 760, 60, 800, IMG_FONT_DISPLAY, 36);
+    ctx.fillText(data.bujeok.title, IMG_W / 2, 1180);
+
+    let dSize = 34;
+    let descLines = [];
+    let dLineH = 0;
+    for (; dSize >= 24; dSize -= 2) {
+      imgSetFont(ctx, dSize, 500, IMG_FONT_BODY);
+      descLines = imgWrapLines(ctx, data.bujeok.desc, 760);
+      dLineH = Math.round(dSize * 1.48);
+      if (descLines.length <= 3) break;
+    }
+    ctx.fillStyle = "#4A1C16";
+    const dTop = 1238;
+    descLines.forEach((ln, i) => ctx.fillText(ln, IMG_W / 2, dTop + i * dLineH + dLineH / 2));
+
+    // 용신 박스
+    const boxY = Math.min(dTop + descLines.length * dLineH + 18, 1462);
+    const boxH = 116;
+    ctx.save();
+    imgRoundRect(ctx, 186, boxY, 708, boxH, 12);
+    ctx.fillStyle = "rgba(185, 43, 36, 0.10)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(142, 26, 20, 0.7)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#7A140F";
+    imgSetFont(ctx, 26, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "2027년에 채우면 좋은 기운", IMG_W / 2, boxY + 34, 4, "center");
+    ctx.fillStyle = "#3A0E0A";
+    const ysText = `${EL_NAME[data.yEl]} · ${EL_EASY[data.yEl]}`;
+    imgFitFontSize(ctx, ysText, 650, 36, 800, IMG_FONT_DISPLAY, 24);
+    ctx.fillText(ysText, IMG_W / 2, boxY + 80);
+    ctx.restore();
+
+    if (data.pillars) {
+      ctx.fillStyle = "rgba(92, 15, 11, 0.85)";
+      imgSetFont(ctx, 26, 700, IMG_FONT_DISPLAY);
+      ctx.fillText(`四柱 · ${data.pillars}`, IMG_W / 2, Math.min(boxY + boxH + 36, 1588));
+    }
+
+    drawImageFooter(ctx, `매일 자정 새 부적이 걸리오 · ${data.name}님 맞춤 부적`);
+    return canvas;
+  }
+
+  function renderDailyCanvas(state) {
+    const canvas = document.createElement("canvas");
+    canvas.width = IMG_W;
+    canvas.height = IMG_H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("no 2d context");
+
+    const { todayStr, idx, iljin } = state;
+    const f = DAILY_FORTUNES[idx];
+    const g = DAILY_GRADES[f.grade] || DAILY_GRADES.pyeong;
+    const tStem = iljin.dStem, tBranch = iljin.dBranch;
+    const ganjiKr = `${STEMS[tStem]}${BRANCHES[tBranch]}일`;
+    const ganjiHanja = `${STEMS_H[tStem]}${BRANCHES_H[tBranch]}日`;
+    const [ty, tm, td] = todayStr.split("-").map(Number);
+    const weekday = ["일", "월", "화", "수", "목", "금", "토"][new Date(Date.UTC(ty, tm - 1, td)).getUTCDay()];
+    const dateLabel = `${todayStr.replace(/-/g, ".")} (${weekday})`;
+    const elPair = `${STEMS[tStem]}${EL_NAME[STEM_EL[tStem]]} · ${BRANCHES[tBranch]}${EL_NAME[BRANCH_EL[tBranch]]}`;
+
+    drawShrineBackdrop(ctx, 20271231);
+
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "center";
+
+    // 헤더
+    ctx.fillStyle = "#D7B46A";
+    imgSetFont(ctx, 32, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "神 堂 · 오 늘 의 일 진 뽑 기", IMG_W / 2, 152, 6, "center");
+    ctx.fillStyle = "#FAF1DF";
+    imgSetFont(ctx, 52, 800, IMG_FONT_DISPLAY);
+    ctx.fillText(dateLabel, IMG_W / 2, 226);
+    ctx.fillStyle = "rgba(179, 164, 146, 0.95)";
+    imgSetFont(ctx, 28, 600, IMG_FONT_BODY);
+    ctx.fillText(`오늘의 일진 ${ganjiKr} ${ganjiHanja} · ${elPair}`, IMG_W / 2, 286);
+
+    // 한지 일진 부적
+    drawHanjiPaper(ctx, 180, 330, 720, 316, 42117);
+    ctx.fillStyle = "#7A140F";
+    imgSetFont(ctx, 26, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "今 日 日 辰 符", IMG_W / 2, 380, 8, "center");
+    ctx.fillStyle = "#A41C14";
+    imgFitFontSize(ctx, ganjiHanja, 620, 124, 800, IMG_FONT_BRUSH, 60);
+    ctx.save();
+    ctx.shadowColor = "rgba(255, 240, 190, 0.65)";
+    ctx.shadowBlur = 2;
+    ctx.shadowOffsetY = 3;
+    ctx.fillText(ganjiHanja, IMG_W / 2, 480);
+    ctx.restore();
+    ctx.fillStyle = "#5C0F0B";
+    imgSetFont(ctx, 40, 800, IMG_FONT_DISPLAY);
+    ctx.fillText(`${ganjiKr} · ${elPair}`, IMG_W / 2, 590);
+
+    // 등급 인장
+    const gradePalette = {
+      daegil: { bg1: "#F7DE8C", bg2: "#C99A3B", text: "#2A1808", border: "rgba(250, 241, 223, 0.78)", glow: "rgba(231, 200, 103, 0.5)" },
+      junggil: { bg1: "#3A2A12", bg2: "#22170B", text: "#E8C97A", border: "#D7B46A", glow: "rgba(215, 180, 106, 0.28)" },
+      pyeong: { bg1: "#241E19", bg2: "#15100E", text: "#D8CBB8", border: "rgba(215, 180, 106, 0.55)", glow: "rgba(215, 180, 106, 0.16)" },
+      sohyung: { bg1: "#33200F", bg2: "#1B110A", text: "#EBB07A", border: "rgba(200, 120, 60, 0.75)", glow: "rgba(200, 120, 60, 0.25)" },
+      juui: { bg1: "#341614", bg2: "#1C0D0C", text: "#F7ABA4", border: "rgba(200, 69, 59, 0.8)", glow: "rgba(200, 69, 59, 0.28)" }
+    };
+    const pal = gradePalette[f.grade] || gradePalette.pyeong;
+    ctx.save();
+    ctx.translate(IMG_W / 2, 742);
+    ctx.rotate(-0.025);
+    ctx.shadowColor = pal.glow;
+    ctx.shadowBlur = 34;
+    imgRoundRect(ctx, -232, -74, 464, 148, 16);
+    const gg = ctx.createLinearGradient(0, -74, 0, 74);
+    gg.addColorStop(0, pal.bg1);
+    gg.addColorStop(1, pal.bg2);
+    ctx.fillStyle = gg;
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
+    imgRoundRect(ctx, -232, -74, 464, 148, 16);
+    ctx.strokeStyle = pal.border;
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    imgRoundRect(ctx, -220, -62, 440, 124, 10);
+    ctx.lineWidth = 2;
+    ctx.globalAlpha = 0.6;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = pal.text;
+    imgSetFont(ctx, 72, 800, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, `${g.label} ${g.hanja}`, 0, 4, 14, "center");
+    ctx.restore();
+
+    // 제목 + 한 줄 운세
+    ctx.fillStyle = "#FAF1DF";
+    imgFitFontSize(ctx, f.title, 880, 52, 800, IMG_FONT_DISPLAY, 34);
+    ctx.fillText(f.title, IMG_W / 2, 886);
+
+    const qText = `“${f.line}”`;
+    let qSize = 58;
+    let qLines = [];
+    let qLineH = 0;
+    for (; qSize >= 36; qSize -= 4) {
+      imgSetFont(ctx, qSize, 700, IMG_FONT_BRUSH);
+      qLines = imgWrapLines(ctx, qText, 840);
+      qLineH = Math.round(qSize * 1.34);
+      if (qLines.length <= 3) break;
+    }
+    ctx.fillStyle = "#FAF1DF";
+    const qStart = 954;
+    qLines.forEach((ln, i) => ctx.fillText(ln, IMG_W / 2, qStart + i * qLineH + qLineH / 2));
+
+    // 좋은 행동 / 피할 것
+    const boxTop = qStart + qLines.length * qLineH + 38;
+    const boxW = 428;
+    imgSetFont(ctx, 33, 500, IMG_FONT_BODY);
+    const goodLines = imgWrapLines(ctx, f.good, boxW - 58);
+    const avoidLines = imgWrapLines(ctx, f.avoid, boxW - 58);
+    const bodyLH = 48;
+    const maxLines = Math.max(goodLines.length, avoidLines.length);
+    const boxH = 78 + maxLines * bodyLH + 14;
+
+    const drawFortuneBox = (x, label, accent, labelColor, lines) => {
+      ctx.save();
+      imgRoundRect(ctx, x, boxTop, boxW, boxH, 14);
+      ctx.fillStyle = "#0F0B0A";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(215, 180, 106, 0.28)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.save();
+      imgRoundRect(ctx, x, boxTop, boxW, boxH, 14);
+      ctx.clip();
+      ctx.fillStyle = accent;
+      ctx.fillRect(x, boxTop, 9, boxH);
+      ctx.restore();
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = labelColor;
+      imgSetFont(ctx, 27, 800, IMG_FONT_DISPLAY);
+      imgDrawSpaced(ctx, label, x + 32, boxTop + 40, 4, "left");
+      ctx.fillStyle = "#DFD3C0";
+      imgSetFont(ctx, 33, 500, IMG_FONT_BODY);
+      lines.forEach((ln, i) => ctx.fillText(ln, x + 32, boxTop + 78 + i * bodyLH + bodyLH / 2 - 2));
+      ctx.restore();
+    };
+    drawFortuneBox(100, "좋은 행동", "#599E67", "#9ED6A8", goodLines);
+    drawFortuneBox(100 + boxW + 24, "피할 것", "#C8453B", "#F5A39C", avoidLines);
+
+    // 행운의 색 · 시간
+    let my = boxTop + boxH + 54;
+    ctx.textBaseline = "middle";
+    imgSetFont(ctx, 36, 600, IMG_FONT_BODY);
+    const colorText = `행운의 색 · ${f.color}`;
+    const cw = ctx.measureText(colorText).width;
+    const totalW = 34 + 16 + cw;
+    const startX = IMG_W / 2 - totalW / 2;
+    ctx.beginPath();
+    ctx.arc(startX + 17, my, 17, 0, Math.PI * 2);
+    ctx.fillStyle = f.colorHex;
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "rgba(250, 241, 223, 0.6)";
+    ctx.stroke();
+    ctx.fillStyle = "#DFD3C0";
+    ctx.textAlign = "left";
+    ctx.fillText(colorText, startX + 50, my);
+
+    my += 68;
+    ctx.textAlign = "center";
+    imgSetFont(ctx, 36, 600, IMG_FONT_BODY);
+    ctx.fillStyle = "#DFD3C0";
+    ctx.fillText(`행운의 시간 · ${f.time}`, IMG_W / 2, my);
+
+    drawImageFooter(ctx, "오늘 자정이 지나면 새 부적이 걸리오");
+    return canvas;
+  }
+
+  function downloadCanvasPng(canvas, filename) {
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(blob => {
+        if (!blob) { reject(new Error("toBlob failed")); return; }
+        try {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.rel = "noopener";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          resolve(blob);
+        } catch (err) {
+          reject(err);
+        }
+      }, "image/png");
+    });
+  }
+
+  let imgSaving = false;
+
+  async function saveBujeokImage() {
+    if (imgSaving) return;
+    imgSaving = true;
+    try {
+      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
+      const canvas = renderBujeokCanvas();
+      const nm = ((userNameEl && userNameEl.value ? userNameEl.value.trim() : "") || "신당").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 16);
+      await downloadCanvasPng(canvas, `신당_2027_부적_${nm}.png`);
+      showToast("부적 이미지가 저장됐소! 인스타·카톡에 올려 보시오.");
+    } catch {
+      showToast("이미지를 저장하지 못했소. 다시 한 번 눌러 보시오.");
+    } finally {
+      imgSaving = false;
+    }
+  }
+
+  async function saveDailyImage() {
+    if (imgSaving) return;
+    imgSaving = true;
+    try {
+      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
+      const state = todayFortune();
+      const canvas = renderDailyCanvas(state);
+      await downloadCanvasPng(canvas, `신당_오늘의부적_${state.todayStr}.png`);
+      showToast("부적 이미지가 저장됐소! 인스타·카톡에 올려 보시오.");
+    } catch {
+      showToast("이미지를 저장하지 못했소. 다시 한 번 눌러 보시오.");
+    } finally {
+      imgSaving = false;
+    }
   }
 
   // === Paid Preview Generators (2027 월운 · 인연 · 고민 점사) ===
@@ -3290,18 +3976,9 @@ body {
         <div class="bujeok-stamp">${name}님 맞춤 부적 · 캡처해서 지니세요</div>
       </section>
 
-      <section class="daily-card" id="dailyCardP4" aria-label="오늘의 일진 뽑기"></section>
+      <button type="button" class="save-img-btn" id="saveBujeokBtn" data-save-bujeok>📸 내 부적 이미지로 저장하기</button>
 
-      <section class="section-card affiliate-box">
-        <div class="section-head">
-          <h2>모자란 ${EL_NAME[primaryLack]} 기운 채우는 물건</h2>
-          <span class="badge-demo">개운템 제휴 자리</span>
-        </div>
-        <p style="margin:0; font-size:13px; color:var(--muted);">실제 웹 배포 시 이 자리에 <strong>네이버 쇼핑커넥트</strong> 개운템 링크를 붙이면 광고비 0원으로 수익화가 열리오.</p>
-        <div class="lucky-items">
-          ${bujeok.items.map(it => `<div class="lucky-item"><strong>${it.name}</strong><span>${it.desc}</span></div>`).join("")}
-        </div>
-      </section>
+      <section class="daily-card" id="dailyCardP4" aria-label="오늘의 일진 뽑기"></section>
     `;
 
     step5Content.innerHTML = `
@@ -3762,6 +4439,16 @@ body {
     const dailyFlipBtn = e.target.closest("[data-daily-flip]");
     if (dailyFlipBtn) {
       drawDailyCard();
+      return;
+    }
+    const saveBujeokBtn = e.target.closest("[data-save-bujeok]");
+    if (saveBujeokBtn) {
+      saveBujeokImage();
+      return;
+    }
+    const saveDailyBtn = e.target.closest("[data-save-daily]");
+    if (saveDailyBtn) {
+      saveDailyImage();
       return;
     }
   });
