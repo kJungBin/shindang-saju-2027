@@ -1887,9 +1887,129 @@ body {
 
 .price-sub { font-size: 11.5px; color: var(--muted); }
 
+/* ── 두 사람 궁합 보기 (Compatibility mode) ── */
+.compat-entry-btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(215, 180, 106, 0.62);
+  background: linear-gradient(180deg, rgba(215, 180, 106, 0.16) 0%, rgba(185, 43, 36, 0.24) 100%);
+  color: #FAF1DF;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.compat-entry-btn:active { transform: scale(0.985); }
+
+.mode-switch {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #0F0B0A;
+}
+.mode-pill {
+  flex: 1 1 0;
+  min-height: 38px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mode-pill[aria-pressed="true"] {
+  background: linear-gradient(180deg, #C8332B 0%, #8F1E18 100%);
+  color: #FAF1DF;
+  box-shadow: 0 3px 10px rgba(185, 43, 36, 0.35);
+}
+
+.compat-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 520px) { .compat-pair { grid-template-columns: 1fr; } }
+
+.compat-person {
+  background: #0F0B0A;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.compat-person-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--gold);
+}
+.compat-person-head strong { color: var(--ink); font-weight: 700; }
+.compat-tag {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  color: #FAF1DF;
+}
+.tag-a { background: var(--seal); }
+.tag-b { background: #3E5C7A; }
+
+.cal-row { display: flex; gap: 6px; }
+.cal-row .cal-select { flex: 0 0 74px; width: 74px; padding: 0 6px; text-align: center; }
+.cal-row input { flex: 1 1 auto; min-width: 0; }
+.cal-hint { font-family: var(--font-body); font-size: 10.5px; color: var(--gold); font-weight: 600; }
+.cal-leap { min-height: 36px; align-self: flex-start; font-size: 12px; padding: 0 10px; }
+.compat-person .toggle-row { margin-top: 0; }
+.compat-note { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.5; }
+
+/* Compatibility result */
+.compat-hero { text-align: center; }
+.compat-score-wrap { position: relative; width: 148px; height: 148px; margin: 4px auto 6px; }
+.compat-ring { width: 148px; height: 148px; transform: rotate(-90deg); display: block; }
+.compat-ring .ring-bg { fill: none; stroke: rgba(215, 180, 106, 0.16); stroke-width: 9; }
+.compat-ring .ring-fg { fill: none; stroke: var(--gold); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 0.68, 0.2, 1), stroke 0.4s ease; }
+.compat-hero[data-tone="high"] .ring-fg { stroke: #E8C97A; }
+.compat-hero[data-tone="mid"] .ring-fg { stroke: #D7B46A; }
+.compat-hero[data-tone="low"] .ring-fg { stroke: #C8453B; }
+.compat-score-box { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.compat-score-num { font-family: var(--font-display); font-size: 46px; font-weight: 800; color: #FAF1DF; letter-spacing: -0.02em; }
+.compat-score-unit { margin-top: 2px; font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); }
+.compat-score-cap { margin-top: 4px; font-size: 10.5px; color: var(--muted); letter-spacing: 0.08em; }
+.compat-versus { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0 6px; flex-wrap: wrap; }
+.compat-side { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 94px; }
+.compat-side strong { font-family: var(--font-display); font-size: 17px; color: var(--ink); word-break: keep-all; }
+.ilju-badge { display: inline-block; padding: 2px 9px; border-radius: 5px; border: 1px solid var(--line-strong); background: rgba(215, 180, 106, 0.1); font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); letter-spacing: 0.06em; }
+.compat-x { font-family: var(--font-display); font-size: 22px; color: var(--seal-bright); font-weight: 700; }
+.compat-rel-line { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.compat-rel-tag { display: inline-block; padding: 3px 11px; border-radius: 999px; background: rgba(185, 43, 36, 0.24); border: 1px solid rgba(185, 43, 36, 0.6); color: #F7C9C2; font-family: var(--font-display); font-size: 12.5px; font-weight: 700; }
+.compat-solar { font-size: 11px; color: var(--muted); }
+.compat-verdict { font-size: 28px; margin-bottom: 6px; }
+
+.compat-bujeok .compat-bujeok-score { font-family: var(--font-display); font-size: 64px; font-weight: 800; line-height: 1; color: #A41C14; margin: 2px 0 6px; text-shadow: 0 1px 0 rgba(255, 240, 190, 0.6); }
+.compat-bujeok .compat-bujeok-score small { font-size: 26px; margin-left: 2px; }
+
 @media (prefers-reduced-motion: reduce) {
   .daily-flip { transition: none; }
   .daily-talisman { animation: none; }
+  .compat-ring .ring-fg { transition: none; }
 }
 </style>
 </head>
@@ -1934,6 +2054,7 @@ body {
       </div>
     </section>
     <button type="button" class="btn-primary" id="enterBtn" style="margin-top:14px;">신당 문 열고 들어가기 →</button>
+    <button type="button" class="compat-entry-btn" id="compatEntryBtn">💞 두 사람 궁합 보기</button>
     <p class="disclaimer" style="margin-top:10px;">
       소리를 켜고 보시면 몰입감이 확 올라가요 (우측 상단 버튼).
     </p>
@@ -1945,6 +2066,10 @@ body {
   <!-- Step 2: Input -->
   <div class="step-screen" id="step2">
     <section class="board" aria-label="생년월일 입력">
+      <div class="mode-switch" role="group" aria-label="모드 선택">
+        <button type="button" class="mode-pill" data-mode="solo" aria-pressed="true">개인 사주</button>
+        <button type="button" class="mode-pill" data-mode="compat" aria-pressed="false">💞 두 사람 궁합</button>
+      </div>
       <p class="board-note">생년월일을 적으시오. 글자 여덟에 숨은 기운을 펼쳐 드리리다.</p>
       <div class="grid-2">
         <div class="field">
@@ -2002,6 +2127,120 @@ body {
         <div class="history-list" id="recentList"></div>
       </div>
     </section>
+  </div>
+
+  <!-- Two-Person Compatibility Input -->
+  <div class="step-screen" id="compatInput">
+    <section class="board" aria-label="두 사람 궁합 입력">
+      <div class="mode-switch" role="group" aria-label="모드 선택">
+        <button type="button" class="mode-pill" data-mode="solo" aria-pressed="false">개인 사주</button>
+        <button type="button" class="mode-pill" data-mode="compat" aria-pressed="true">💞 두 사람 궁합</button>
+      </div>
+      <p class="board-note">두 사람의 명식을 나란히 놓고, 인연의 결을 읽어 드리리다.</p>
+
+      <div class="compat-pair">
+        <div class="compat-person">
+          <div class="compat-person-head"><span class="compat-tag tag-a">A</span><strong>나</strong></div>
+          <div class="field">
+            <label for="cAName">이름 (또는 별칭)</label>
+            <input id="cAName" type="text" placeholder="예: 라우" maxlength="12">
+          </div>
+          <div class="field">
+            <label for="cAGender">성별</label>
+            <select id="cAGender">
+              <option value="M">남성 (건명)</option>
+              <option value="F">여성 (곤명)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cADate">생년월일 <span class="cal-hint" id="cADateHint"></span></label>
+            <div class="cal-row">
+              <select id="cACal" class="cal-select" aria-label="A 양력 음력">
+                <option value="solar">양력</option>
+                <option value="lunar">음력</option>
+              </select>
+              <input id="cADate" type="date" min="1930-01-01" max="2027-12-31">
+            </div>
+            <button type="button" class="chip-toggle cal-leap" id="cALeapBtn" aria-pressed="false" style="display:none;">윤달</button>
+          </div>
+          <div class="field">
+            <label for="cATime">태어난 시각</label>
+            <input id="cATime" type="time">
+          </div>
+          <div class="toggle-row">
+            <button type="button" class="chip-toggle" id="cAUnknownBtn" aria-pressed="true">시간 모름</button>
+          </div>
+        </div>
+
+        <div class="compat-person">
+          <div class="compat-person-head"><span class="compat-tag tag-b">B</span><strong>상대방</strong></div>
+          <div class="field">
+            <label for="cBName">이름 (또는 별칭)</label>
+            <input id="cBName" type="text" placeholder="예: 연인 · 친구" maxlength="12">
+          </div>
+          <div class="field">
+            <label for="cBGender">성별</label>
+            <select id="cBGender">
+              <option value="F">여성 (곤명)</option>
+              <option value="M">남성 (건명)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cBDate">생년월일 <span class="cal-hint" id="cBDateHint"></span></label>
+            <div class="cal-row">
+              <select id="cBCal" class="cal-select" aria-label="B 양력 음력">
+                <option value="solar">양력</option>
+                <option value="lunar">음력</option>
+              </select>
+              <input id="cBDate" type="date" min="1930-01-01" max="2027-12-31">
+            </div>
+            <button type="button" class="chip-toggle cal-leap" id="cBLeapBtn" aria-pressed="false" style="display:none;">윤달</button>
+          </div>
+          <div class="field">
+            <label for="cBTime">태어난 시각</label>
+            <input id="cBTime" type="time">
+          </div>
+          <div class="toggle-row">
+            <button type="button" class="chip-toggle" id="cBUnknownBtn" aria-pressed="true">시간 모름</button>
+          </div>
+        </div>
+      </div>
+
+      <hr class="board-divider">
+      <div class="board-subnote">
+        <span>두 사람은 어떤 사이인가?</span>
+        <small>하나만 골라 주시오</small>
+      </div>
+      <div class="ask-chips" id="compatRelChips" role="group" aria-label="관계 유형 선택">
+        <button type="button" class="ask-chip" data-relation="연인·썸" aria-pressed="true">연인·썸</button>
+        <button type="button" class="ask-chip" data-relation="친구" aria-pressed="false">친구</button>
+        <button type="button" class="ask-chip" data-relation="가족" aria-pressed="false">가족</button>
+        <button type="button" class="ask-chip" data-relation="직장·동업" aria-pressed="false">직장·동업</button>
+      </div>
+
+      <div class="question-box">
+        <label for="compatQuestion">궁합 고민 한 줄 <small>선택 · 최대 150자</small></label>
+        <textarea id="compatQuestion" rows="2" maxlength="150" placeholder="예: 연락 먼저 해야 할까요?"></textarea>
+        <div class="q-meta"><span id="compatQCount">0 / 150</span></div>
+        <div class="q-examples" role="group" aria-label="궁합 질문 예시">
+          <button type="button" class="q-chip" data-compat-q="연락 먼저 해야 할까요?">연락 먼저 해야 할까요?</button>
+          <button type="button" class="q-chip" data-compat-q="오래 만날 수 있을까요?">오래 만날 수 있을까요?</button>
+          <button type="button" class="q-chip" data-compat-q="같이 일하면 잘 맞을까요?">같이 일하면 잘 맞을까요?</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="compatCalcBtn">두 사람 궁합 공수 보기 →</button>
+      <p class="compat-note">※ 적어 주신 명식은 궁합 풀이에만 쓰고, 이 기기에 저장해 두오.</p>
+    </section>
+  </div>
+
+  <!-- Two-Person Compatibility Result -->
+  <div class="step-screen" id="compatResult">
+    <div class="result" id="compatContent"></div>
+    <div class="step-footer-nav">
+      <button type="button" class="btn-nav-prev" id="compatEditBtn">← 다시 입력</button>
+      <button type="button" class="btn-nav-next" id="compatHomeBtn">신당 입구로 →</button>
+    </div>
   </div>
 
   <!-- Step 3: 2027 Easy Oracle -->
@@ -3694,6 +3933,10 @@ body {
       const el = $(`step${i}`);
       if (el) el.classList.toggle("active", i === currentStep);
     }
+    ["compatInput", "compatResult"].forEach(id => {
+      const el = $(id);
+      if (el) el.classList.remove("active");
+    });
     if (stepNav) stepNav.style.display = currentStep === 1 ? "none" : "flex";
     if (stepCount) stepCount.textContent = `${currentStep} / 5`;
     stepDots.forEach((dot, idx) => {
@@ -4460,7 +4703,1008 @@ body {
     }
   });
 
+  // ═══════════════════════════════════════════════════════════════
+  // === 두 사람 궁합 보기 (Two-Person Compatibility) ===
+  // ═══════════════════════════════════════════════════════════════
+  const COMPAT_RELATIONS = ["연인·썸", "친구", "가족", "직장·동업"];
+  const STEM_CHUNG = [
+    [0, 6, "천간충 갑경충(甲庚沖)"], [1, 7, "천간충 을신충(乙辛沖)"],
+    [2, 8, "천간충 병임충(丙壬沖)"], [3, 9, "천간충 정계충(丁癸沖)"]
+  ];
+
+  // ── 음력 → 양력 변환 (한국 음력 월길이·윤달 표, 1900~2100) ──
+  const LUNAR_INFO = [
+    0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+    0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+    0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+    0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+    0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+    0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+    0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+    0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+    0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+    0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+    0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+    0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+    0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+    0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+    0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+    0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+    0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+    0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+    0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+    0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+    0x0d520
+  ];
+
+  function lunarLeapMonth(y) { return LUNAR_INFO[y - 1900] & 0xf; }
+  function lunarLeapDays(y) {
+    const lm = lunarLeapMonth(y);
+    if (!lm) return 0;
+    return (LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29;
+  }
+  function lunarMonthDays(y, m) { return (LUNAR_INFO[y - 1900] & (0x10000 >> m)) ? 30 : 29; }
+  function lunarYearDays(y) {
+    let sum = 348;
+    for (let i = 0x8000; i > 0x8; i >>= 1) sum += (LUNAR_INFO[y - 1900] & i) ? 1 : 0;
+    return sum + lunarLeapDays(y);
+  }
+  function lunarToSolarStr(y, m, d, isLeap) {
+    if (!Number.isInteger(y) || y < 1900 || y > 2100) return "";
+    if (!Number.isInteger(m) || m < 1 || m > 12) return "";
+    if (!Number.isInteger(d) || d < 1) return "";
+    const lm = lunarLeapMonth(y);
+    if (isLeap && lm !== m) return "";
+    const maxD = isLeap ? lunarLeapDays(y) : lunarMonthDays(y, m);
+    if (d > maxD) return "";
+    let off = 0;
+    for (let yy = 1900; yy < y; yy++) off += lunarYearDays(yy);
+    for (let mm = 1; mm < m; mm++) {
+      off += lunarMonthDays(y, mm);
+      if (lm === mm) off += lunarLeapDays(y);
+    }
+    if (isLeap) off += lunarMonthDays(y, m);
+    off += d - 1;
+    const dt = new Date(Date.UTC(1900, 0, 31) + off * 86400000);
+    return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+  }
+
+  function krJosa(word, withB, withoutB) {
+    const s = String(word == null ? "" : word).trim();
+    const last = s.slice(-1);
+    if (!last) return withoutB;
+    const code = last.charCodeAt(0);
+    if (code < 0xac00 || code > 0xd7a3) return withoutB;
+    return ((code - 0xac00) % 28) !== 0 ? withB : withoutB;
+  }
+  const josaI = w => krJosa(w, "이", "가");
+  const josaEun = w => krJosa(w, "은", "는");
+  const josaEul = w => krJosa(w, "을", "를");
+  const josaGwa = w => krJosa(w, "과", "와");
+
+  const COMPAT_REL_FRICTION = {
+    "연인·썸": "연락 답장이 늦거나 마음이 식은 듯 느껴지는 순간, 한쪽이 먼저 선을 긋고 조용히 닫히오.",
+    "친구": "약속을 어기거나 돈이 오가는 순간, 오래 쌓은 의리가 한 번에 식기 쉬우오.",
+    "가족": "걱정과 잔소리를 구분하지 못하는 순간, 못다 한 말이 오래 쌓여 벽이 되오.",
+    "직장·동업": "역할과 성과 배분이 흐려지는 순간, 공은 각자 탓하고 책임은 남에게 미루기 쉬우오."
+  };
+
+  const COMPAT_REL_ADVICE = {
+    "연인·썸": [
+      "연락은 기세가 아니라 리듬으로 정하시오. 하루 한 번 짧게라도 같은 시간대에 신호를 남기시오.",
+      "다툴 때는 결론을 미루고 그날 밤엔 사실만 적어 두시오. 다음 날 낮에 다시 꺼내면 절반은 풀리오.",
+      "각자 혼자만의 시간을 일주일에 하루는 비워 두어야 애정이 과열되지 않소."
+    ],
+    "친구": [
+      "돈이 오갈 일은 먼저 말로 정하고, 애매하면 그냥 차 한 잔으로 끝내시오.",
+      "비밀은 서로의 경계를 확인한 뒤에 꺼내시오. 가벼운 장난에도 상대가 싫어하는 선이 있소.",
+      "모임에서 서로를 부끄럽게 만드는 농담은 금지요. 그 한 마디가 오래 남소."
+    ],
+    "가족": [
+      "돌봄과 간섭은 종이 한 장 차이요. 해 주기 전에 원하는지부터 먼저 물으시오.",
+      "돈과 역할은 말로만 두지 말고 한 장에 적어 나누시오.",
+      "명절·생일처럼 한곳에 모이는 날은 대화 시간을 짧게 끊고 각자 쉬는 시간을 두시오."
+    ],
+    "직장·동업": [
+      "역할과 의사결정권을 계약서에 적으시오. 말로 한 약속은 반드시 어긋나오.",
+      "성과·수익 배분 비율과 정산일을 첫날 정해 두시오.",
+      "틀린 것은 사람이 아니라 일로 지적하시오. 감정이 섞이는 순간 동업은 끝나오."
+    ]
+  };
+
+  const COMPAT_REL_DEFAULT_ASK = {
+    "연인·썸": {
+      lead: "지금 가장 조심할 것은 상대의 침묵을 마음이 식은 신호로 단정하는 일이오.",
+      warn: "서운한 일이 생기면 그날 밤 길게 캐묻지 말고, 다음 날 낮에 짧게 사실만 말하시오.",
+      act: "이번 주 안에 둘만의 짧은 약속 하나를 잡아 서로의 리듬을 다시 맞춰 보시오."
+    },
+    "친구": {
+      lead: "지금 가장 조심할 것은 농담이 선을 넘는 순간이오.",
+      warn: "돈과 약속은 미루지 말고 그 자리에서 확실히 정하시오.",
+      act: "다음 만남에서 고맙거나 미안했던 일 하나씩을 꺼내면 오래 갈 의리가 굳어지오."
+    },
+    "가족": {
+      lead: "지금 가장 조심할 것은 걱정을 간섭으로 받아들이게 되는 순간이오.",
+      warn: "각자의 선택을 존중하되, 돈과 돌봄의 역할은 말이 아니라 글로 정하시오.",
+      act: "이번 주에 한 번, 잔소리 없이 밥 한 끼만 같이 먹는 시간을 가지시오."
+    },
+    "직장·동업": {
+      lead: "지금 가장 조심할 것은 역할과 성과 배분이 흐려지는 순간이오.",
+      warn: "의사결정권과 수익 배분은 계약서에 적어 두어야 나중에 원수가 되지 않소.",
+      act: "시작 전에 역할·정산일·결정권 세 가지를 한 장에 적어 서로 서명하시오."
+    }
+  };
+
+  // === DOM & state (Compatibility) ===
+  const compatEls = {
+    A: { name: $("cAName"), gender: $("cAGender"), cal: $("cACal"), date: $("cADate"), time: $("cATime"), unknownBtn: $("cAUnknownBtn"), leapBtn: $("cALeapBtn"), hint: $("cADateHint") },
+    B: { name: $("cBName"), gender: $("cBGender"), cal: $("cBCal"), date: $("cBDate"), time: $("cBTime"), unknownBtn: $("cBUnknownBtn"), leapBtn: $("cBLeapBtn"), hint: $("cBDateHint") }
+  };
+  const compatQuestionEl = $("compatQuestion");
+  const compatQCountEl = $("compatQCount");
+
+  let currentCompatRelation = "연인·썸";
+  let lastCompat = null;
+  let compatScoreAnim = 0;
+
+  function updateCompatQCount() {
+    if (!compatQuestionEl || !compatQCountEl) return;
+    compatQCountEl.textContent = `${compatQuestionEl.value.length} / 150`;
+  }
+
+  function setCompatRelation(rel) {
+    currentCompatRelation = COMPAT_RELATIONS.includes(rel) ? rel : "연인·썸";
+    document.querySelectorAll("#compatRelChips .ask-chip[data-relation]").forEach(c => {
+      c.setAttribute("aria-pressed", String(c.dataset.relation === currentCompatRelation));
+    });
+  }
+
+  function syncCompatPerson(key) {
+    const e = compatEls[key];
+    if (!e) return;
+    const unknown = e.unknownBtn.getAttribute("aria-pressed") === "true";
+    e.time.disabled = unknown;
+    e.time.style.opacity = unknown ? "0.45" : "1";
+    const isLunar = e.cal.value === "lunar";
+    e.leapBtn.style.display = isLunar ? "" : "none";
+    if (!isLunar) e.leapBtn.setAttribute("aria-pressed", "false");
+    let hint = "";
+    if (isLunar && e.date.value) {
+      const [y, m, d] = e.date.value.split("-").map(Number);
+      const inRange = y >= 1900 && y <= 2100;
+      const lm = inRange ? lunarLeapMonth(y) : 0;
+      const leapOn = e.leapBtn.getAttribute("aria-pressed") === "true";
+      if (!inRange) hint = "1900~2100년만 변환되오";
+      else if (leapOn && lm !== m) hint = `이 해 ${m}월은 윤달이 없소`;
+      else {
+        const iso = lunarToSolarStr(y, m, d, leapOn);
+        hint = iso ? `→ 양력 ${iso}` : "음력에 없는 날짜요";
+      }
+    }
+    if (e.hint) e.hint.textContent = hint;
+  }
+
+  function prefillCompatAFromSolo() {
+    const e = compatEls.A;
+    if (!e) return;
+    e.name.value = userNameEl.value.trim();
+    e.gender.value = genderEl.value === "F" ? "F" : "M";
+    e.cal.value = "solar";
+    e.date.value = birthDateEl.value || "";
+    e.time.value = birthTimeEl.value || "12:00";
+    e.unknownBtn.setAttribute("aria-pressed", unknownTimeBtn.getAttribute("aria-pressed"));
+    e.leapBtn.setAttribute("aria-pressed", "false");
+    syncCompatPerson("A");
+  }
+
+  function readCompatPerson(key) {
+    const e = compatEls[key];
+    const label = key === "A" ? "나(A)" : "상대방(B)";
+    const name = (e.name.value || "").trim().slice(0, 12) || (key === "A" ? "그대" : "상대");
+    const gender = e.gender.value === "F" ? "F" : "M";
+    const cal = e.cal.value === "lunar" ? "lunar" : "solar";
+    const leap = cal === "lunar" && e.leapBtn.getAttribute("aria-pressed") === "true";
+    const dateStr = e.date.value;
+    const unknownTime = e.unknownBtn.getAttribute("aria-pressed") === "true";
+    const timeStr = e.time.value || "12:00";
+    if (!dateStr) return { error: `${label}의 생년월일을 먼저 적어 주시오.` };
+    let solarDate = dateStr;
+    if (cal === "lunar") {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      solarDate = lunarToSolarStr(y, m, d, leap);
+      if (!solarDate) return { error: `${label}의 생년월일이 음력 달력에 없소. 날짜나 윤달 표시를 다시 확인하시오.` };
+    }
+    const r = computeSaju(solarDate, timeStr, unknownTime, true);
+    const relations = detectRelations(r);
+    const strength = analyzeStrengthAndYongsin(r);
+    return { key, name, gender, cal, leap, dateStr, solarDate, unknownTime, timeStr, r, relations, strength };
+  }
+
+  function buildCompatChartPayload(p) {
+    const r = p.r;
+    const stems = [r.yStem, r.mStem, r.dStem].concat(r.hStem != null ? [r.hStem] : []);
+    const branches = [r.yBranch, r.mBranch, r.dBranch].concat(r.hBranch != null ? [r.hBranch] : []);
+    const pillarStr = `${p.unknownTime ? "" : STEMS[r.hStem] + BRANCHES[r.hBranch] + "時 "}${STEMS[r.dStem] + BRANCHES[r.dBranch]}日 ${STEMS[r.mStem] + BRANCHES[r.mBranch]}月 ${STEMS[r.yStem] + BRANCHES[r.yBranch]}年`;
+    return {
+      pillarsText: pillarStr,
+      dayMaster: `${STEMS[r.dStem]}(${STEMS_H[r.dStem]}) · ${EL_NAME[STEM_EL[r.dStem]]}`,
+      dayPillar: `${STEMS_H[r.dStem]}${BRANCHES_H[r.dBranch]}`,
+      dayPillarKr: `${STEMS[r.dStem]}${BRANCHES[r.dBranch]}`,
+      zodiac: r.zodiac,
+      jijangganText: [r.yBranch, r.mBranch, r.dBranch].concat(r.hBranch != null ? [r.hBranch] : []).map(b => `${BRANCHES[b]}(${JIJANGGAN[b].map(s => STEMS_H[s]).join("·")})`).join(" "),
+      gongmang: r.gongmang,
+      shinsal: r.shinsal,
+      natalRelations: p.relations.natal.map(x => x.label),
+      year2027God: r.year2027God,
+      year2027BranchGod: r.year2027BranchGod,
+      year2027Stage: r.year2027Stage,
+      year2027Relations: p.relations.year2027.map(x => x.label),
+      strengthLabel: p.strength.label,
+      strengthScore: p.strength.score,
+      yongsin: EL_NAME[p.strength.yongsinEl],
+      yongsinEl: p.strength.yongsinEl,
+      counts: r.counts,
+      stems,
+      branches
+    };
+  }
+
+  // 두 명식 교차 작용: 천간합·천간충, 육합·삼합(반합)·육충·형·파·해·원진·귀문, 오행·용신 보완
+  function computeCompatCross(pa, pb, ca, cb) {
+    const rA = pa.r, rB = pb.r;
+    const good = [], warn = [], neutral = [], elements = [];
+    const seen = new Set();
+    const add = (arr, label, desc) => {
+      if (!label || seen.has(label)) return;
+      seen.add(label);
+      arr.push({ label, desc });
+    };
+
+    ca.stems.forEach(s1 => cb.stems.forEach(s2 => {
+      STEM_HAP.forEach(h => {
+        if (hasPair(s1, s2, h.a, h.b)) {
+          add(good, `천간합 ${h.label}`, `${pa.name}의 천간과 ${pb.name}의 천간이 ${h.label}으로 묶여, 서로의 생각에 자연스레 끌리오.`);
+        }
+      });
+      STEM_CHUNG.forEach(([x, y, lbl]) => {
+        if (hasPair(s1, s2, x, y)) {
+          add(warn, lbl, "천간이 정면으로 부딪혀 말과 고집이 날카롭게 엇갈리오. 결정은 하루 묵혀 다시 보시오.");
+        }
+      });
+    }));
+
+    ca.branches.forEach(b1 => cb.branches.forEach(b2 => {
+      YUKHAP.forEach(h => {
+        if (hasPair(b1, b2, h.a, h.b)) add(good, `육합 ${h.label.replace(/\s*육합$/, "")}`, `${h.desc} 두 사람의 생활 리듬이 묶여 쉽게 떨어지지 않소.`);
+      });
+      CHUNG.forEach(c => {
+        if (hasPair(b1, b2, c.a, c.b)) add(warn, `육충 ${c.label}`, c.desc);
+      });
+      HYEONG_PAIRS.forEach(([x, y, lbl]) => {
+        if (hasPair(b1, b2, x, y)) add(warn, `형 ${lbl}`, "서로의 급한 곳을 정확히 찌르는 마찰이오. 말투와 약속 시간부터 조심하시오.");
+      });
+      PA_PAIRS.forEach(([x, y, lbl]) => {
+        if (hasPair(b1, b2, x, y)) add(neutral, `파 ${lbl}`, "작은 어긋남이 거듭되어 계획을 한 번 더 고쳐 쓰게 되는 결이오.");
+      });
+      HAE_PAIRS.forEach(([x, y, lbl]) => {
+        if (hasPair(b1, b2, x, y)) add(warn, `해 ${lbl}`, "은근한 오해와 서운함이 새어 나가기 쉬우니, 말과 약속을 글로 남기시오.");
+      });
+      WONJIN_PAIRS.forEach(([x, y, lbl]) => {
+        if (hasPair(b1, b2, x, y)) add(warn, `원진 ${lbl}`, "끌리면서도 서운함이 남는 애증의 기운이오. 서운함은 그날 안에 말로 풀어야 오래 가오.");
+      });
+      GWIMUN_PAIRS.forEach(([x, y, lbl]) => {
+        if (hasPair(b1, b2, x, y)) add(neutral, `귀문 ${lbl}`, "예민한 직관과 집착이 함께 움직이오. 자정 이후의 생각과 연락은 삼가시오.");
+      });
+    }));
+
+    // 삼합 · 반합 (두 명식 지지를 합쳐서)
+    const aB = ca.branches, bB = cb.branches;
+    const union = new Set([...aB, ...bB]);
+    SAMHAP_GROUPS.forEach(g => {
+      const inA = g.set.filter(x => aB.includes(x));
+      const inB = g.set.filter(x => bB.includes(x));
+      if (g.set.every(x => union.has(x)) && inA.length && inB.length) {
+        add(good, `삼합 ${g.name}`, `두 명식의 지지가 합쳐져 ${g.name}을 이루오. 함께 있을 때 밖에서도 알아보는 기운이 솟소.`);
+        return;
+      }
+      const pairSeen = new Set();
+      inA.forEach(x => inB.forEach(y => {
+        if (x === y) return;
+        const key = [x, y].sort((m, n) => m - n).join("-");
+        if (pairSeen.has(key)) return;
+        pairSeen.add(key);
+        const h1 = BRANCHES_H[Math.min(x, y)], h2 = BRANCHES_H[Math.max(x, y)];
+        add(good, `반합 ${BRANCHES[Math.min(x, y)]}${BRANCHES[Math.max(x, y)]}(${h1}${h2})`, `두 사람의 지지가 같은 ${g.name.split(" ")[1]} 계열로 이어져, 한쪽이 말을 꺼내면 다른 쪽이 끝을 맺기 쉬우오.`);
+      }));
+    });
+
+    // 오행 상호 보완 · 용신 보완 · 과다
+    EL_LIST.forEach(el => {
+      const ca2 = rA.counts[el] || 0, cb2 = rB.counts[el] || 0;
+      if (ca2 === 0 && cb2 >= 2) add(elements, `오행 보완 · ${pa.name}의 빈 ${EL_NAME[el]}`, `${pa.name}에게 없던 ${EL_NAME[el]} 기운을 ${pb.name}가 ${cb2}자나 지녀, 곁에 있으면 빈 곳이 채워지오.`);
+      if (cb2 === 0 && ca2 >= 2) add(elements, `오행 보완 · ${pb.name}의 빈 ${EL_NAME[el]}`, `${pb.name}에게 없던 ${EL_NAME[el]} 기운을 ${pa.name}가 ${ca2}자나 지녀, 곁에 있으면 빈 곳이 채워지오.`);
+    });
+    const aY = pa.strength.yongsinEl, bY = pb.strength.yongsinEl;
+    if ((rB.counts[aY] || 0) > 0) add(elements, `용신 보완 · ${pa.name}의 ${EL_NAME[aY]}`, `${pa.name}가 필요로 하는 ${EL_NAME[aY]} 기운을 ${pb.name}가 지녔소.`);
+    if ((rA.counts[bY] || 0) > 0) add(elements, `용신 보완 · ${pb.name}의 ${EL_NAME[bY]}`, `${pb.name}가 필요로 하는 ${EL_NAME[bY]} 기운을 ${pa.name}가 지녔소.`);
+    EL_LIST.forEach(el => {
+      if ((rA.counts[el] || 0) >= 3 && (rB.counts[el] || 0) >= 3) {
+        add(neutral, `기운 과다 · ${EL_NAME[el]}`, `두 사람 모두 ${EL_NAME[el]} 기운이 강해, 같이 있으면 같은 고집이 증폭되기 쉬우오.`);
+      }
+    });
+
+    return { good, warn, neutral, elements };
+  }
+
+  function computeCompatScore(cross, pa, pb) {
+    let s = 52;
+    const has = (arr, re) => arr.some(x => re.test(x.label));
+    const count = (arr, re) => arr.filter(x => re.test(x.label)).length;
+
+    s += Math.min(count(cross.good, /^천간합/), 2) * 7;
+    s += Math.min(count(cross.good, /^육합/), 2) * 8;
+    s += Math.min(count(cross.good, /^삼합/), 1) * 11;
+    s += Math.min(count(cross.good, /^반합/), 2) * 4;
+    s += Math.min(count(cross.elements, /^(오행|용신) 보완/), 5) * 4;
+
+    s -= Math.min(count(cross.warn, /^천간충/), 2) * 6;
+    s -= Math.min(count(cross.warn, /^육충/), 2) * 8;
+    s -= Math.min(count(cross.warn, /^형/), 2) * 6;
+    s -= Math.min(count(cross.warn, /^해/), 2) * 4;
+    s -= Math.min(count(cross.warn, /^원진/), 2) * 5;
+    s -= Math.min(count(cross.neutral, /^파/), 2) * 3;
+    s -= Math.min(count(cross.neutral, /^귀문/), 2) * 2;
+    s -= count(cross.neutral, /^기운 과다/) * 3;
+
+    // 두 명식이 같은 계절·같은 일간 오행으로만 뭉치면 균형 감점
+    if (STEM_EL[pa.r.dStem] === STEM_EL[pb.r.dStem]) s -= 3;
+    // 관계 유형에 따라 실전 난도 보정 (동업·가족은 합이 있어도 현실 마찰이 큼)
+    if (currentCompatRelation === "직장·동업") s -= 2;
+    if (currentCompatRelation === "가족") s += 2;
+    if (!has(cross.good, /^(천간합|육합|삼합|반합)/) && !cross.elements.length) s -= 4;
+
+    return Math.max(31, Math.min(96, Math.round(s)));
+  }
+
+  function buildCompatFallback(score, cross, pa, pb, ca, cb, relation, question) {
+    const rA = pa.r, rB = pb.r;
+    const goodLabels = cross.good.map(x => x.label);
+    const warnLabels = cross.warn.map(x => x.label);
+    const neutralLabels = cross.neutral.map(x => x.label);
+    const elNotes = cross.elements.map(x => x.label.replace(/^(오행|용신) 보완\s*·\s*/, ""));
+    const strongGood = cross.good.filter(x => /^(천간합|육합|삼합)/.test(x.label)).map(x => x.label);
+
+    let verdict;
+    if (score >= 86) verdict = "천생연분, 서로가 서로의 빈 곳을 채우는 인연";
+    else if (score >= 76) verdict = "강하게 끌리되 한 번은 부딪힐 궁합";
+    else if (score >= 65) verdict = "익어 가는 인연, 속도만 맞추면 오래 가오";
+    else if (score >= 52) verdict = "끌림과 어긋남이 반씩 섞인 인연";
+    else if (score >= 40) verdict = "애증의 결, 한 발 물러서야 보이는 궁합";
+    else verdict = "부딪힘이 앞서는 인연, 경계를 세워야 오래 가오";
+
+    let chemistry = `${pa.name}의 원국은 ${ca.pillarsText}, 일간은 ${STEMS[rA.dStem]}${EL_NAME[STEM_EL[rA.dStem]]}이오. ${pb.name}의 원국은 ${cb.pillarsText}, 일간은 ${STEMS[rB.dStem]}${EL_NAME[STEM_EL[rB.dStem]]}로, 두 사람의 타고난 결이 서로 다르게 짜여 있어 없는 것을 끌어당기오. `;
+    if (strongGood.length) {
+      chemistry += `명식 사이에 ${strongGood.slice(0, 2).join(", ")}${josaI(strongGood[strongGood.length - 1])} 걸려 말과 생각이 자연스레 맞물리오. `;
+    } else if (goodLabels.length) {
+      chemistry += `뚜렷한 합보다 ${goodLabels.slice(0, 2).join(", ")} 같은 결이 서려 있어, 가까이 있을수록 편안함이 쌓이는 케미요. `;
+    } else {
+      chemistry += "직접 맞물리는 천간합·지지합은 적으나, 그만큼 서로 다른 결에서 오는 신선함이 케미요. ";
+    }
+    if (elNotes.length) {
+      chemistry += `특히 ${elNotes.slice(0, 2).join(" / ")} — 이 오행 보완이 두 사람을 붙들어 주는 가장 큰 끈이오.`;
+    } else {
+      chemistry += "오행 구성이 비슷해 같은 온도로 타오르오. 한쪽이 뜨거울 때 다른 쪽이 열을 식혀 주는 역할을 나눠야 좋소.";
+    }
+
+    let conflict = "";
+    if (warnLabels.length) {
+      conflict += `결정적 마찰은 ${warnLabels.slice(0, 3).join(", ")}이오. ${cross.warn[0].desc} `;
+      if (cross.warn[1]) conflict += `${cross.warn[1].label}도 함께 걸려 같은 상황이 반복되면 지칠 수 있소. `;
+      conflict += `${COMPAT_REL_FRICTION[relation]} 이 순간을 넘기지 못하면 서운함이 뼛속에 남으니, 그날 안에 말로 매듭지시오.`;
+    } else if (neutralLabels.length) {
+      conflict += `정면으로 부딪히는 충·형은 적으나 ${neutralLabels.slice(0, 2).join(", ")}이 서려 있어 작은 오해가 쌓이기 쉬우오. `;
+      conflict += `${COMPAT_REL_FRICTION[relation]} 사소하다고 넘기지 말고 바로 확인하시오.`;
+    } else {
+      conflict += "두 명식 사이에 충·형·원진이 드물어 크게 부딪힐 일은 적소. ";
+      conflict += `다만 ${pa.name}${josaEun(pa.name)} ${STEMS[rA.dStem]}${EL_NAME[STEM_EL[rA.dStem]]} 일간, ${pb.name}${josaEun(pb.name)} ${STEMS[rB.dStem]}${EL_NAME[STEM_EL[rB.dStem]]} 일간이라 기운이 닿는 속도가 달라, 한쪽이 기다리다 지치는 것이 유일한 갈등 씨앗이오. `;
+      conflict += `${COMPAT_REL_FRICTION[relation]} 이때 상대의 침묵을 거절로 읽지 마시오.`;
+    }
+
+    const adv3 = COMPAT_REL_ADVICE[relation];
+    const advice = `첫째, ${adv3[0]} 둘째, ${adv3[1]} 셋째, ${adv3[2]}`;
+
+    const relA = pa.relations.year2027.map(x => x.label).filter(l => !/충돌 없음/.test(l));
+    const relB = pb.relations.year2027.map(x => x.label).filter(l => !/충돌 없음/.test(l));
+    const monthShort = (m) => {
+      const mm = /(\d+)월/.exec(m.label);
+      if (!mm) return m.label;
+      return (/^2028/.test(m.label) ? "2028년 " : "") + mm[1] + "월";
+    };
+    const warnMonths = MONTHS_2027.filter(m =>
+      CHUNG.some(c => hasPair(rA.dBranch, m.branch, c.a, c.b) || hasPair(rB.dBranch, m.branch, c.a, c.b)) ||
+      HYEONG_PAIRS.some(([x, y]) => hasPair(rA.dBranch, m.branch, x, y) || hasPair(rB.dBranch, m.branch, x, y)) ||
+      m.branch === 1
+    ).map(monthShort);
+    const goodMonths = MONTHS_2027.filter(m =>
+      YUKHAP.some(h => hasPair(rA.dBranch, m.branch, h.a, h.b) || hasPair(rB.dBranch, m.branch, h.a, h.b)) ||
+      SAMHAP_GROUPS.some(g => g.set.includes(m.branch) && (g.set.includes(rA.dBranch) || g.set.includes(rB.dBranch)))
+    ).map(monthShort);
+    const warnMonthText = [...new Set(warnMonths)].slice(0, 2).join("·") || "1월";
+    const goodMonthText = [...new Set(goodMonths)].slice(0, 2).join("·") || "2~3월";
+    const relAText = relA.length ? `${relA.slice(0, 2).join(", ")} 작용` : "큰 충돌 없는 잔잔한 흐름";
+    const relBText = relB.length ? `${relB.slice(0, 2).join(", ")} 작용` : "큰 충돌 없는 잔잔한 흐름";
+    const year2027 = `2027 정미년은 하늘 丁火와 땅 未土가 함께 오는 해요. ${pa.name}에게는 ${relAText}이, ${pb.name}에게는 ${relBText}이 걸리오. 두 사람 사이에 감정이 앞서기 쉬운 달은 양력 ${warnMonthText}이니 큰 결정과 말다툼을 미루고, 양력 ${goodMonthText}에 마음을 맞추는 긴 대화를 나누시오.`;
+
+    let askReply;
+    if (question) {
+      if (/연락|답장|먼저/.test(question)) {
+        askReply = `"${question}" — 먼저 연락하느냐가 문제가 아니라 리듬이 문제요. ${score >= 65 ? `${pa.name}${josaEun(pa.name)} 기다리기보다 한 번은 먼저 가벼운 신호를 보내는 쪽이 관계를 이끌오.` : "지금은 서두르는 쪽이 더 마음을 잃기 쉬우니, 상대가 호응할 때 한 박자 맞춰 답하시오."} ${strongGood.length ? `${strongGood[0]}${josaI(strongGood[0])} 걸려 있어 타이밍만 맞추면 답은 오외다.` : "직접 합이 적으니 짧고 가벼운 연락부터 시작하시오."} 하루 안에 답이 없으면 다음 수는 미루고, 상대가 먼저 말을 걸 때 맞장구쳐 주시오.`;
+      } else if (/오래|만날|결혼|속도|지속/.test(question)) {
+        askReply = `"${question}" — 오래 갈 수 있느냐는 점수 ${score}점의 결로 답하오. ${score >= 65 ? "두 명식 사이에 붙들어 주는 합과 보완이 있어, 서로가 지치지 않게만 하면 긴 인연으로 갈 수 있소." : "끌림은 분명하나 부딪히는 자리가 있어, 거리와 리듬을 조절하지 않으면 짧게 타고 끝나기 쉽소."} ${warnLabels.length ? `특히 ${warnLabels[0]}이 반복되는 순간이 고비요.` : "고비는 싸움이 아니라 한쪽이 기다리다 지치는 순간에 오오."} 큰 약속은 올해 ${warnMonthText.split("·")[0]}을 피해 잡고, 다툰 날 밤에는 결론을 내지 마시오.`;
+      } else if (/일|동업|직장|돈|같이/.test(question)) {
+        askReply = `"${question}" — 같이 일하는 궁합으로 보면 ${strongGood.length ? `${strongGood[0]} 덕에 손발이 맞는 구석이 있소.` : "손발이 척척 맞는 합은 적어, 역할을 나누는 것이 먼저요."} ${warnLabels.length ? `다만 ${warnLabels[0]}${josaI(warnLabels[0])} 걸려 성과·수익 배분에서 틀어지기 쉬우니, 시작 전에 역할과 정산일을 계약서에 못 박으시오.` : "부딪힘이 적은 대신 서로의 기대를 말로 확인하지 않으면 한쪽만 일을 떠안게 되오."} 의사결정권은 한 사람에게 몰지 말고, 돈이 오가는 일은 반드시 문서로 남기시오.`;
+      } else {
+        askReply = `"${question}" — 이 물음, 두 명식으로 정면으로 답하오. ${pa.name}의 ${STEMS[rA.dStem]}${EL_NAME[STEM_EL[rA.dStem]]} 일간과 ${pb.name}의 ${STEMS[rB.dStem]}${EL_NAME[STEM_EL[rB.dStem]]} 일간 사이에 ${strongGood.length ? strongGood[0] + josaI(strongGood[0]) : (warnLabels.length ? warnLabels[0] + josaI(warnLabels[0]) : "오행 보완이")} 걸려 있소. ${score >= 65 ? "끌림이 어긋남보다 크니 먼저 손을 내미는 쪽이 관계를 살리오." : "어긋남이 적지 않으니 감정이 오를 때는 하루 묵혔다가 결정하시오."} ${warnLabels.length ? `${warnLabels[0]}이 반복되는 순간이 고비요.` : "결론은 서두르지 말고 상대의 말을 끝까지 들으시오."} 오늘 당장은 큰 결정을 미루고, 이번 주 안에 한 번 앉아 사실만으로 이야기하시오.`;
+      }
+    } else {
+      const d = COMPAT_REL_DEFAULT_ASK[relation];
+      const gist = strongGood.length ? `${strongGood[0]} 등 끌림의 결` : (warnLabels.length ? `${warnLabels[0]} 등 부딪히는 결` : "오행이 서로 채워 주는 결");
+      askReply = `${pa.name}${josaGwa(pa.name)} ${pb.name} 사이에는 ${gist}이 걸려 있소. ${d.lead} ${d.warn} ${d.act}`;
+    }
+
+    return { verdict, chemistry, conflict, advice, year2027, askReply };
+  }
+
+  function compatTone(score) {
+    return score >= 75 ? "high" : score >= 55 ? "mid" : "low";
+  }
+
+  function setCompatScore(score) {
+    const s = Math.max(0, Math.min(100, Number(score) || 0));
+    const numEl = $("compatScoreNum");
+    const ringEl = $("compatRingFg");
+    const C = 2 * Math.PI * 54;
+    if (ringEl) {
+      ringEl.style.transition = "none";
+      ringEl.style.strokeDasharray = String(C);
+      ringEl.style.strokeDashoffset = String(C);
+      // force reflow so the transition animates
+      void ringEl.getBoundingClientRect();
+      ringEl.style.transition = "";
+      requestAnimationFrame(() => {
+        ringEl.style.strokeDashoffset = String(C * (1 - s / 100));
+      });
+    }
+    if (numEl) {
+      const target = Math.round(s);
+      if (compatScoreAnim) cancelAnimationFrame(compatScoreAnim);
+      const start = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / 850);
+        const eased = 1 - Math.pow(1 - t, 3);
+        numEl.textContent = String(Math.round(target * eased));
+        if (t < 1) compatScoreAnim = requestAnimationFrame(step);
+        else numEl.textContent = String(target);
+      };
+      compatScoreAnim = requestAnimationFrame(step);
+    }
+    const hero = document.querySelector(".compat-hero");
+    if (hero) hero.dataset.tone = compatTone(s);
+  }
+
+  function showCompatScreen(id) {
+    for (let i = 1; i <= 5; i++) {
+      const el = $(`step${i}`);
+      if (el) el.classList.remove("active");
+    }
+    ["compatInput", "compatResult"].forEach(cid => {
+      const el = $(cid);
+      if (el) el.classList.toggle("active", cid === id);
+    });
+    if (stepNav) stepNav.style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openCompatInput(fromEntry) {
+    if (fromEntry) prefillCompatAFromSolo();
+    ["A", "B"].forEach(syncCompatPerson);
+    showCompatScreen("compatInput");
+  }
+
+  function saveCompatState() {
+    try {
+      const pack = (k) => {
+        const e = compatEls[k];
+        return {
+          name: e.name.value.trim(),
+          gender: e.gender.value,
+          cal: e.cal.value,
+          date: e.date.value,
+          time: e.time.value,
+          unknown: e.unknownBtn.getAttribute("aria-pressed") === "true",
+          leap: e.leapBtn.getAttribute("aria-pressed") === "true"
+        };
+      };
+      localStorage.setItem("saju_compat_a", JSON.stringify(pack("A")));
+      localStorage.setItem("saju_compat_b", JSON.stringify(pack("B")));
+      localStorage.setItem("saju_compat_relation", currentCompatRelation);
+      localStorage.setItem("saju_compat_question", (compatQuestionEl ? compatQuestionEl.value : "").slice(0, 150));
+    } catch {}
+  }
+
+  function applyCompatPerson(k, obj) {
+    if (!obj) return;
+    const e = compatEls[k];
+    if (obj.name != null) e.name.value = String(obj.name).slice(0, 12);
+    if (obj.gender) e.gender.value = obj.gender === "F" ? "F" : "M";
+    if (obj.cal) e.cal.value = obj.cal === "lunar" ? "lunar" : "solar";
+    if (obj.date) e.date.value = obj.date;
+    if (obj.time) e.time.value = obj.time;
+    e.unknownBtn.setAttribute("aria-pressed", String(obj.unknown == null ? true : !!obj.unknown));
+    e.leapBtn.setAttribute("aria-pressed", String(!!obj.leap));
+    syncCompatPerson(k);
+  }
+
+  function loadCompatState() {
+    // A(나)는 개인 사주에 저장된 명식에서 자동으로 채워 둔다
+    prefillCompatAFromSolo();
+    let savedB = null;
+    try { savedB = JSON.parse(localStorage.getItem("saju_compat_b") || "null"); } catch {}
+    if (savedB && savedB.date) applyCompatPerson("B", savedB);
+    else if (compatEls.B) syncCompatPerson("B");
+    const rel = localStorage.getItem("saju_compat_relation");
+    setCompatRelation(COMPAT_RELATIONS.includes(rel) ? rel : "연인·썸");
+    const q = localStorage.getItem("saju_compat_question") || "";
+    if (compatQuestionEl) compatQuestionEl.value = q.slice(0, 150);
+    updateCompatQCount();
+    ["A", "B"].forEach(syncCompatPerson);
+  }
+
+  function renderCompatScreen() {
+    const ctx = lastCompat;
+    if (!ctx) return;
+    const { pa, pb, ca, cb, cross, relation, question, result } = ctx;
+    const content = $("compatContent");
+    if (!content) return;
+
+    const allCross = [...cross.good, ...cross.warn, ...cross.neutral];
+    const crossChips = [
+      ...cross.good.map(x => `<span class="rel-chip rel-good">${esc(x.label)}</span>`),
+      ...cross.warn.map(x => `<span class="rel-chip rel-warn">${esc(x.label)}</span>`),
+      ...cross.neutral.map(x => `<span class="rel-chip rel-neutral">${esc(x.label)}</span>`),
+      ...cross.elements.map(x => `<span class="rel-chip rel-good">${esc(x.label)}</span>`)
+    ].join("") || `<span class="rel-chip rel-neutral">특별한 교차 작용 없음</span>`;
+    const crossDesc = allCross.slice(0, 5).map(x => `<p class="rel-item-desc">· <strong style="color:var(--ink);">${esc(x.label)}</strong> — ${esc(x.desc)}</p>`).join("");
+    const qBadge = question
+      ? `<div class="ask-question-badge"><span>손님이 적은 궁합 고민</span><strong>“${esc(question)}”</strong></div>`
+      : "";
+
+    content.innerHTML = `
+      <section class="oracle-card compat-hero" data-tone="${compatTone(result.score)}">
+        <div class="oracle-kicker">
+          <span>두 사람 궁합 공수</span>
+          <span class="oracle-seal" id="compatBadge">만세력 기본 궁합</span>
+        </div>
+        <div class="compat-score-wrap">
+          <svg class="compat-ring" viewBox="0 0 128 128" aria-hidden="true">
+            <circle class="ring-bg" cx="64" cy="64" r="54"></circle>
+            <circle class="ring-fg" id="compatRingFg" cx="64" cy="64" r="54"></circle>
+          </svg>
+          <div class="compat-score-box">
+            <span class="compat-score-num" id="compatScoreNum">0</span>
+            <span class="compat-score-unit">점</span>
+            <span class="compat-score-cap">궁합 점수</span>
+          </div>
+        </div>
+        <div class="compat-versus">
+          <div class="compat-side"><span class="compat-side-tag compat-tag tag-a">A</span><strong>${esc(pa.name)}</strong><span class="ilju-badge">${esc(ca.dayPillar)}</span></div>
+          <span class="compat-x">×</span>
+          <div class="compat-side"><span class="compat-side-tag compat-tag tag-b">B</span><strong>${esc(pb.name)}</strong><span class="ilju-badge">${esc(cb.dayPillar)}</span></div>
+        </div>
+        <div class="compat-rel-line">
+          <span class="compat-rel-tag">${esc(relation)}</span>
+          <span class="compat-solar">${esc(pa.solarDate)} · ${esc(pb.solarDate)}</span>
+        </div>
+        <h3 class="oracle-quote compat-verdict" id="compatVerdict">“${esc(result.verdict)}”</h3>
+        <div class="ai-loading-note" id="compatLoadingNote" style="display:block;">🕯️ 두 명식을 맞대어 인연의 결을 읽는 중...</div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h2>두 명식 교차 작용</h2>
+          <span>만세력 계산</span>
+        </div>
+        <div class="relation-grid">${crossChips}</div>
+        ${crossDesc}
+      </section>
+
+      <section class="oracle-card">
+        <div class="oracle-item"><h3>一. 끌리는 결 (케미)</h3><p id="compatChemistry">${esc(result.chemistry)}</p></div>
+        <div class="oracle-item"><h3>二. 어긋나는 지점 (갈등 포인트)</h3><p id="compatConflict">${esc(result.conflict)}</p></div>
+        <div class="oracle-item"><h3>三. 관계 처방</h3><p id="compatAdvice">${esc(result.advice)}</p></div>
+        <div class="oracle-item"><h3>四. 2027 정미년 두 사람 흐름</h3><p id="compatYear">${esc(result.year2027)}</p></div>
+        <div class="oracle-item"><h3>五. 1:1 궁합 직답</h3>${qBadge}<p id="compatAsk" class="ask-answer">${esc(result.askReply)}</p></div>
+      </section>
+
+      <section class="bujeok-card compat-bujeok" aria-label="두 사람 궁합 부적">
+        <div class="bujeok-top">丁未年 · 兩 人 宮 合 符</div>
+        <div class="compat-bujeok-score">${esc(String(result.score))}<small>점</small></div>
+        <p class="bujeok-sub">${esc(pa.name)} × ${esc(pb.name)} · ${esc(relation)}</p>
+        <p class="bujeok-desc">“${esc(result.verdict)}”</p>
+        <div class="bujeok-stamp">${esc(ca.dayPillar)} × ${esc(cb.dayPillar)} · 캡처해서 지니세요</div>
+      </section>
+
+      <button type="button" class="save-img-btn" data-save-compat>📸 궁합 부적 이미지 저장하기</button>
+    `;
+
+    showCompatScreen("compatResult");
+    setCompatScore(result.score);
+  }
+
+  function applyCompatAi(ctx) {
+    if (!lastCompat || lastCompat !== ctx) return;
+    const r = ctx.result;
+    const set = (id, val) => { const el = $(id); if (el && val) el.textContent = val; };
+    if (r.verdict) {
+      const v = $("compatVerdict");
+      if (v) v.textContent = `“${r.verdict}”`;
+    }
+    set("compatChemistry", r.chemistry);
+    set("compatConflict", r.conflict);
+    set("compatAdvice", r.advice);
+    set("compatYear", r.year2027);
+    set("compatAsk", r.askReply);
+    if (typeof r.score === "number" && Number.isFinite(r.score)) {
+      setCompatScore(r.score);
+      const bs = document.querySelector(".compat-bujeok-score");
+      if (bs) bs.innerHTML = `${esc(String(r.score))}<small>점</small>`;
+    }
+    const bv = document.querySelector(".compat-bujeok .bujeok-desc");
+    if (bv && r.verdict) bv.textContent = `“${r.verdict}”`;
+    const loading = $("compatLoadingNote");
+    if (loading) loading.style.display = "none";
+  }
+
+  async function fetchCompatAi() {
+    const ctx = lastCompat;
+    if (!ctx) return;
+    const loading = $("compatLoadingNote");
+    if (loading) loading.style.display = "block";
+    const badge = $("compatBadge");
+    try {
+      const res = await fetch("/api/compatibility", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          a: { name: ctx.pa.name, gender: ctx.pa.gender, chart: ctx.ca },
+          b: { name: ctx.pb.name, gender: ctx.pb.gender, chart: ctx.cb },
+          relation: ctx.relation,
+          question: ctx.question,
+          cross: {
+            good: ctx.cross.good.map(x => x.label),
+            warn: ctx.cross.warn.map(x => x.label),
+            neutral: ctx.cross.neutral.map(x => x.label),
+            elements: ctx.cross.elements.map(x => x.label)
+          }
+        })
+      });
+      if (!res.ok) throw new Error("API unavailable");
+      const data = await res.json();
+      if (lastCompat !== ctx) return;
+      if (loading) loading.style.display = "none";
+      if (data && data.ok && data.compatibility) {
+        const ai = data.compatibility;
+        ctx.result = {
+          ...ctx.result,
+          verdict: ai.verdict || ctx.result.verdict,
+          chemistry: ai.chemistry || ctx.result.chemistry,
+          conflict: ai.conflict || ctx.result.conflict,
+          advice: ai.advice || ctx.result.advice,
+          year2027: ai.year2027 || ctx.result.year2027,
+          askReply: ai.askReply || ctx.result.askReply,
+          score: typeof ai.score === "number" ? ai.score : ctx.result.score,
+          source: data.cached ? "cache" : "ai"
+        };
+        applyCompatAi(ctx);
+        const b2 = $("compatBadge");
+        if (b2) b2.textContent = data.cached ? "AI 맞춤 궁합 (캐시)" : "AI 실시간 궁합 풀이";
+        return;
+      }
+      if (badge) badge.textContent = "만세력 기본 궁합";
+    } catch {
+      if (lastCompat !== ctx) return;
+      if (loading) loading.style.display = "none";
+      const b2 = $("compatBadge");
+      if (b2) b2.textContent = "만세력 기본 궁합";
+    }
+  }
+
+  function runCompat() {
+    const pa = readCompatPerson("A");
+    if (pa.error) { showToast(pa.error); return; }
+    const pb = readCompatPerson("B");
+    if (pb.error) { showToast(pb.error); return; }
+    const ca = buildCompatChartPayload(pa);
+    const cb = buildCompatChartPayload(pb);
+    const cross = computeCompatCross(pa, pb, ca, cb);
+    const score = computeCompatScore(cross, pa, pb);
+    const relation = COMPAT_RELATIONS.includes(currentCompatRelation) ? currentCompatRelation : "연인·썸";
+    const question = ((compatQuestionEl && compatQuestionEl.value) || "").trim().slice(0, 150);
+    const fb = buildCompatFallback(score, cross, pa, pb, ca, cb, relation, question);
+    lastCompat = {
+      pa, pb, ca, cb, cross, relation, question,
+      result: { ...fb, score, source: "fallback" }
+    };
+    saveCompatState();
+    renderCompatScreen();
+    fetchCompatAi();
+  }
+
+  // === 궁합 부적 이미지 (1080×1920 PNG, client-side canvas) ===
+  function renderCompatCanvas() {
+    const data = lastCompat;
+    if (!data) throw new Error("no compat data");
+    const { pa, pb, ca, cb, relation, result } = data;
+    const canvas = document.createElement("canvas");
+    canvas.width = IMG_W;
+    canvas.height = IMG_H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("no 2d context");
+
+    drawShrineBackdrop(ctx, 20270214);
+
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#D7B46A";
+    imgSetFont(ctx, 30, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "神 堂 · 兩 人 宮 合 符", IMG_W / 2, 146, 8, "center");
+
+    // 황금 한지 중앙 카드
+    const PX = 78, PY = 204, PW = IMG_W - PX * 2, PH = 1408;
+    drawHanjiPaper(ctx, PX, PY, PW, PH, 99217);
+    const cx = IMG_W / 2;
+
+    // 머리글
+    ctx.fillStyle = "#7A140F";
+    imgSetFont(ctx, 32, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "丁 未 年 · 宮 合 神 託", cx, PY + 62, 7, "center");
+    ctx.strokeStyle = "rgba(142, 26, 20, 0.5)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(PX + 110, PY + 100);
+    ctx.lineTo(PX + PW - 110, PY + 100);
+    ctx.stroke();
+
+    // 관계 유형 태그
+    ctx.save();
+    imgSetFont(ctx, 30, 700, IMG_FONT_DISPLAY);
+    const relW = Math.max(180, ctx.measureText(relation).width + 76);
+    imgRoundRect(ctx, cx - relW / 2, PY + 124, relW, 56, 28);
+    ctx.fillStyle = "rgba(142, 26, 20, 0.12)";
+    ctx.fill();
+    ctx.strokeStyle = "#8E1A14";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#7A140F";
+    ctx.fillText(relation, cx, PY + 154);
+    ctx.restore();
+
+    // A × B 이름
+    ctx.fillStyle = "#2B1512";
+    const namesText = `${pa.name} × ${pb.name}`;
+    imgFitFontSize(ctx, namesText, PW - 150, 82, 800, IMG_FONT_DISPLAY, 40);
+    ctx.fillText(namesText, cx, PY + 250);
+
+    // 일주 배지 (戊戌 × 乙卯)
+    ctx.fillStyle = "#6A2A1C";
+    imgSetFont(ctx, 42, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, `${ca.dayPillar}  ×  ${cb.dayPillar}`, cx, PY + 318, 3, "center");
+
+    // 궁합 점수
+    ctx.fillStyle = "#7A140F";
+    imgSetFont(ctx, 28, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "宮 合 點 數", cx, PY + 396, 8, "center");
+
+    const scoreInt = Math.max(1, Math.min(99, Math.round(Number(result.score) || 0)));
+    ctx.save();
+    ctx.shadowColor = "rgba(255, 240, 190, 0.6)";
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetY = 4;
+    ctx.fillStyle = "#A41C14";
+    imgSetFont(ctx, 214, 800, IMG_FONT_DISPLAY);
+    const scoreText = `${scoreInt}점`;
+    let scoreSize = 214;
+    while (scoreSize > 96) {
+      imgSetFont(ctx, scoreSize, 800, IMG_FONT_DISPLAY);
+      if (ctx.measureText(scoreText).width <= PW - 240) break;
+      scoreSize -= 8;
+    }
+    ctx.fillText(scoreText, cx, PY + 524);
+    ctx.restore();
+
+    // 구분선
+    ctx.strokeStyle = "rgba(142, 26, 20, 0.45)";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([12, 10]);
+    ctx.beginPath();
+    ctx.moveTo(PX + 90, PY + 648);
+    ctx.lineTo(PX + PW - 90, PY + 648);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 한 줄 판정 (verdict)
+    const verdictText = `“${result.verdict}”`;
+    let vSize = 62;
+    let vLines = [];
+    let vLineH = 0;
+    for (; vSize >= 38; vSize -= 4) {
+      imgSetFont(ctx, vSize, 700, IMG_FONT_BRUSH);
+      vLines = imgWrapLines(ctx, verdictText, PW - 150);
+      vLineH = Math.round(vSize * 1.3);
+      if (vLines.length <= 3) break;
+    }
+    if (vLines.length > 3) {
+      vLines = vLines.slice(0, 3);
+      vLines[2] = vLines[2].slice(0, -1) + "…";
+      imgSetFont(ctx, vSize, 700, IMG_FONT_BRUSH);
+    }
+    ctx.fillStyle = "#3A0E0A";
+    const vBlockH = vLines.length * vLineH;
+    const vStart = PY + 668 + Math.round((222 - vBlockH) / 2);
+    vLines.forEach((ln, i) => {
+      ctx.fillText(ln, cx, vStart + i * vLineH + vLineH / 2);
+    });
+
+    // 좋은 합·보완 요약
+    const goodLabels = [...data.cross.good, ...data.cross.elements].map(x => x.label.replace(/^(천간합|육합|삼합|반합|오행 보완|용신 보완)\s*/, "")).slice(0, 3);
+    if (goodLabels.length) {
+      ctx.fillStyle = "#5C0F0B";
+      imgSetFont(ctx, 28, 700, IMG_FONT_DISPLAY);
+      imgFitFontSize(ctx, `끌림의 열쇠 · ${goodLabels.join(" · ")}`, PW - 130, 28, 700, IMG_FONT_DISPLAY, 18);
+      ctx.fillText(`끌림의 열쇠 · ${goodLabels.join(" · ")}`, cx, PY + 906);
+    }
+
+    // 관계 처방 박스
+    const boxX = PX + 78, boxY = PY + 944, boxW = PW - 156, boxH = 250;
+    ctx.save();
+    imgRoundRect(ctx, boxX, boxY, boxW, boxH, 14);
+    ctx.fillStyle = "rgba(142, 26, 20, 0.08)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(142, 26, 20, 0.65)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#7A140F";
+    imgSetFont(ctx, 26, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "관 계 처 방", boxX + 34, boxY + 42, 6, "left");
+    ctx.fillStyle = "#4A1C16";
+    let aSize = 30;
+    let aLines = [];
+    let aLineH = 0;
+    for (; aSize >= 22; aSize -= 2) {
+      imgSetFont(ctx, aSize, 500, IMG_FONT_BODY);
+      aLines = imgWrapLines(ctx, result.advice, boxW - 68);
+      aLineH = Math.round(aSize * 1.46);
+      if (aLines.length <= 3) break;
+    }
+    if (aLines.length > 3) {
+      aLines = aLines.slice(0, 3);
+      aLines[2] = aLines[2].slice(0, -1) + "…";
+    }
+    aLines.forEach((ln, i) => {
+      ctx.fillText(ln, boxX + 34, boxY + 88 + i * aLineH + aLineH / 2);
+    });
+    ctx.restore();
+
+    // 하단 인장
+    ctx.fillStyle = "#8E1A14";
+    imgSetFont(ctx, 28, 700, IMG_FONT_DISPLAY);
+    imgDrawSpaced(ctx, "丁 未 年 · 兩 人 宮 合 符", cx, PY + 1258, 6, "center");
+    ctx.fillStyle = "rgba(92, 15, 11, 0.85)";
+    imgSetFont(ctx, 25, 700, IMG_FONT_DISPLAY);
+    const fourA = `${pa.name} ${ca.dayPillar} · ${pb.name} ${cb.dayPillar}`;
+    imgFitFontSize(ctx, fourA, PW - 140, 26, 700, IMG_FONT_DISPLAY, 18);
+    ctx.fillText(fourA, cx, PY + 1316);
+
+    drawImageFooter(ctx, `${pa.name} × ${pb.name} · ${relation} 궁합 부적`);
+    return canvas;
+  }
+
+  async function saveCompatImage() {
+    if (imgSaving) return;
+    imgSaving = true;
+    try {
+      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
+      if (!lastCompat) { showToast("먼저 궁합을 보아 주시오."); return; }
+      const canvas = renderCompatCanvas();
+      const nm = `${lastCompat.pa.name}_${lastCompat.pb.name}`.replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 24);
+      await downloadCanvasPng(canvas, `신당_2027_궁합_${nm}.png`);
+      showToast("궁합 부적 이미지가 저장됐소! 인스타·카톡에 올려 보시오.");
+    } catch {
+      showToast("이미지를 저장하지 못했소. 다시 한 번 눌러 보시오.");
+    } finally {
+      imgSaving = false;
+    }
+  }
+
+  // === Compatibility event wiring ===
+  const compatEntryBtn = $("compatEntryBtn");
+  if (compatEntryBtn) {
+    compatEntryBtn.addEventListener("click", () => {
+      toggleBgm(true);
+      openCompatInput(true);
+    });
+  }
+  const compatCalcBtn = $("compatCalcBtn");
+  if (compatCalcBtn) {
+    compatCalcBtn.addEventListener("click", () => {
+      toggleBgm(true);
+      runCompat();
+    });
+  }
+  const compatEditBtn = $("compatEditBtn");
+  if (compatEditBtn) {
+    compatEditBtn.addEventListener("click", () => {
+      ["A", "B"].forEach(syncCompatPerson);
+      showCompatScreen("compatInput");
+    });
+  }
+  const compatHomeBtn = $("compatHomeBtn");
+  if (compatHomeBtn) {
+    compatHomeBtn.addEventListener("click", () => goToStep(1));
+  }
+  if (compatQuestionEl) {
+    compatQuestionEl.addEventListener("input", () => {
+      if (compatQuestionEl.value.length > 150) compatQuestionEl.value = compatQuestionEl.value.slice(0, 150);
+      updateCompatQCount();
+    });
+  }
+  ["A", "B"].forEach(key => {
+    const e = compatEls[key];
+    if (!e) return;
+    ["change", "input"].forEach(ev => {
+      e.cal.addEventListener(ev, () => syncCompatPerson(key));
+      e.date.addEventListener(ev, () => syncCompatPerson(key));
+    });
+    e.unknownBtn.addEventListener("click", () => {
+      const next = e.unknownBtn.getAttribute("aria-pressed") !== "true";
+      e.unknownBtn.setAttribute("aria-pressed", String(next));
+      syncCompatPerson(key);
+    });
+    e.leapBtn.addEventListener("click", () => {
+      const next = e.leapBtn.getAttribute("aria-pressed") !== "true";
+      e.leapBtn.setAttribute("aria-pressed", String(next));
+      syncCompatPerson(key);
+    });
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target || !e.target.closest) return;
+    const modePill = e.target.closest(".mode-pill[data-mode]");
+    if (modePill) {
+      if (modePill.dataset.mode === "compat") openCompatInput(true);
+      else goToStep(2);
+      return;
+    }
+    const relChip = e.target.closest("#compatRelChips .ask-chip[data-relation]");
+    if (relChip) {
+      setCompatRelation(relChip.dataset.relation);
+      return;
+    }
+    const compatQChip = e.target.closest(".q-chip[data-compat-q]");
+    if (compatQChip && compatQuestionEl) {
+      compatQuestionEl.value = compatQChip.dataset.compatQ.slice(0, 150);
+      updateCompatQCount();
+      compatQuestionEl.focus();
+      return;
+    }
+    const saveCompatBtn = e.target.closest("[data-save-compat]");
+    if (saveCompatBtn) {
+      saveCompatImage();
+      return;
+    }
+  });
+
   loadInitialState();
+  loadCompatState();
   renderResult(false);
   renderDailyCards();
   goToStep(1);
