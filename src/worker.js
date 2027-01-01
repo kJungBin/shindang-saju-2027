@@ -5,7 +5,7 @@
 //
 // 환경변수 (Cloudflare Dashboard -> Workers -> Settings -> Variables and Secrets):
 //   GEMINI_API_KEY (Secret, 필수)
-//   GEMINI_MODEL (선택, 기본값 "gemini-2.5-flash")
+//   GEMINI_MODEL (선택, 기본값 "gemini-3.5-flash-lite")
 //   DAILY_LIMIT_PER_IP (선택, 기본값 8)
 
 const RATE_BUCKET = new Map();
@@ -73,7 +73,7 @@ async function handleReading(request, env) {
     return jsonResp({ ok: true, cached: true, reading: RESULT_CACHE.get(cacheKey) });
   }
 
-  const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const prompt = `
 당신은 한국 전통 신당에서 자정에 손님을 맞는 사주 풀이 선생님입니다.
 아래 명식은 천문 절입 만세력 코드로 이미 정확히 계산된 값입니다. 절대로 사주 팔자나 일주, 오행을 다시 계산하거나 바꾸지 마세요.

@@ -16,7 +16,7 @@
    - 저장소 루트가 아니라 `saju-2027-web` 하위 폴더가 앱 루트라면 Root directory를 `saju-2027-web`로 지정하세요.
 4. Worker → `Settings` → `Variables and Secrets`에서 아래 환경변수를 추가합니다.
    - `GEMINI_API_KEY` (Secret, 필수): 1번에서 발급받은 키. **이 파일이나 저장소에 절대 적지 마세요.**
-   - `GEMINI_MODEL` (선택): 기본값 `gemini-2.5-flash`
+   - `GEMINI_MODEL` (선택): 기본값 `gemini-3.5-flash-lite`
    - `DAILY_LIMIT_PER_IP` (선택): 기본값 `8` (하루 1인 무료 요청 상한)
 5. **Retry deployment**(또는 새 커밋 푸시)하면 `https://shindang-saju-2027.<서브도메인>.workers.dev` 주소로 열립니다.
    - 정적 파일(`index.html`, `shrine.jpg`, `bg-eerie.mp3`)은 `ASSETS` 바인딩으로 그대로 서빙되고, `POST /api/reading`만 Worker가 처리합니다.
