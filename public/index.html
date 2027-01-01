@@ -5534,7 +5534,7 @@ body {
 
     // 한 줄 판정 (verdict)
     const verdictText = `“${result.verdict}”`;
-    let vSize = 62;
+    let vSize = 56;
     let vLines = [];
     let vLineH = 0;
     for (; vSize >= 38; vSize -= 4) {
@@ -5550,7 +5550,7 @@ body {
     }
     ctx.fillStyle = "#3A0E0A";
     const vBlockH = vLines.length * vLineH;
-    const vStart = PY + 668 + Math.round((222 - vBlockH) / 2);
+    const vStart = PY + 660 + Math.round((230 - vBlockH) / 2);
     vLines.forEach((ln, i) => {
       ctx.fillText(ln, cx, vStart + i * vLineH + vLineH / 2);
     });
@@ -5561,11 +5561,11 @@ body {
       ctx.fillStyle = "#5C0F0B";
       imgSetFont(ctx, 28, 700, IMG_FONT_DISPLAY);
       imgFitFontSize(ctx, `끌림의 열쇠 · ${goodLabels.join(" · ")}`, PW - 130, 28, 700, IMG_FONT_DISPLAY, 18);
-      ctx.fillText(`끌림의 열쇠 · ${goodLabels.join(" · ")}`, cx, PY + 906);
+      ctx.fillText(`끌림의 열쇠 · ${goodLabels.join(" · ")}`, cx, PY + 920);
     }
 
     // 관계 처방 박스
-    const boxX = PX + 78, boxY = PY + 944, boxW = PW - 156, boxH = 250;
+    const boxX = PX + 78, boxY = PY + 954, boxW = PW - 156, boxH = 236;
     ctx.save();
     imgRoundRect(ctx, boxX, boxY, boxW, boxH, 14);
     ctx.fillStyle = "rgba(142, 26, 20, 0.08)";
@@ -5577,21 +5577,23 @@ body {
     imgSetFont(ctx, 26, 700, IMG_FONT_DISPLAY);
     imgDrawSpaced(ctx, "관 계 처 방", boxX + 34, boxY + 42, 6, "left");
     ctx.fillStyle = "#4A1C16";
-    let aSize = 30;
+    ctx.textAlign = "left";
+    let aSize = 28;
     let aLines = [];
     let aLineH = 0;
-    for (; aSize >= 22; aSize -= 2) {
+    for (; aSize >= 20; aSize -= 2) {
       imgSetFont(ctx, aSize, 500, IMG_FONT_BODY);
       aLines = imgWrapLines(ctx, result.advice, boxW - 68);
-      aLineH = Math.round(aSize * 1.46);
+      aLineH = Math.round(aSize * 1.44);
       if (aLines.length <= 3) break;
     }
     if (aLines.length > 3) {
       aLines = aLines.slice(0, 3);
       aLines[2] = aLines[2].slice(0, -1) + "…";
+      imgSetFont(ctx, aSize, 500, IMG_FONT_BODY);
     }
     aLines.forEach((ln, i) => {
-      ctx.fillText(ln, boxX + 34, boxY + 88 + i * aLineH + aLineH / 2);
+      ctx.fillText(ln, boxX + 34, boxY + 86 + i * aLineH + aLineH / 2);
     });
     ctx.restore();
 
