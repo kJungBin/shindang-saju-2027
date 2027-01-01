@@ -1,7 +1,12 @@
-// Cloudflare Pages Function: POST /api/reading
-// Environment variable required: GEMINI_API_KEY (set in Cloudflare Pages -> Settings -> Variables & Secrets)
-// Optional: GEMINI_MODEL (defaults to "gemini-2.5-flash")
-// Optional: DAILY_LIMIT_PER_IP (defaults to 8)
+// Cloudflare Worker: shindang-saju-2027
+// - POST /api/reading   -> Gemini 사주 풀이 (기존 Pages Function 로직 이전)
+// - OPTIONS /api/reading -> 204
+// - 그 외 모든 요청      -> env.ASSETS (public/ 정적 에셋) 로 전달
+//
+// 환경변수 (Cloudflare Dashboard -> Workers -> Settings -> Variables and Secrets):
+//   GEMINI_API_KEY (Secret, 필수)
+//   GEMINI_MODEL (선택, 기본값 "gemini-2.5-flash")
+//   DAILY_LIMIT_PER_IP (선택, 기본값 8)
 
 const RATE_BUCKET = new Map();
 const RESULT_CACHE = new Map();
@@ -28,9 +33,7 @@ function checkRateLimit(ip, limit) {
   return true;
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
-
+async function handleReading(request, env) {
   const apiKey = env.GEMINI_API_KEY;
   if (!apiKey) {
     return jsonResp({ ok: false, error: "GEMINI_API_KEY가 아직 설정되지 않았습니다." }, 503);
@@ -143,3 +146,25 @@ export async function onRequestPost(context) {
     return jsonResp({ ok: false, error: "AI 응답 해석 실패", detail: String(err).slice(0, 160) }, 500);
   }
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/reading" && request.method === "POST") {
+      return handleReading(request, env);
+    }
+
+    if (url.pathname === "/api/reading" && request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Allow": "POST, OPTIONS",
+          "Cache-Control": "no-store"
+        }
+      });
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};
