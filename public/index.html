@@ -1887,6 +1887,51 @@ body {
 
 .price-sub { font-size: 11.5px; color: var(--muted); }
 
+/* ── 신년 오픈 3일 무료 이벤트 카운트다운 배너 (Page 1 · Page 5) ── */
+.free-event-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(215, 180, 106, 0.5);
+  background:
+    linear-gradient(135deg, rgba(185, 43, 36, 0.34) 0%, rgba(21, 16, 14, 0.88) 52%, rgba(215, 180, 106, 0.14) 100%);
+  box-shadow: inset 0 1px 0 rgba(250, 241, 223, 0.07), 0 6px 18px rgba(0, 0, 0, 0.38);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #F3E5C8;
+  letter-spacing: 0.005em;
+  word-break: keep-all;
+  overflow: hidden;
+}
+.free-event-banner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--gold), var(--seal-bright));
+}
+.free-event-banner .feb-icon { flex: 0 0 auto; font-size: 14px; line-height: 1; }
+.free-event-banner .feb-text { flex: 1 1 auto; min-width: 0; }
+.free-event-banner .feb-title { color: var(--gold); font-weight: 800; }
+.free-event-banner .feb-sub { color: #D9C9AE; }
+.free-event-banner .feb-count { color: var(--bujeok); font-weight: 800; font-variant-numeric: tabular-nums; }
+.free-event-banner.is-ended {
+  border-color: rgba(215, 180, 106, 0.32);
+  background: linear-gradient(135deg, rgba(21, 16, 14, 0.92) 0%, rgba(30, 22, 19, 0.9) 100%);
+  color: var(--muted);
+}
+.free-event-banner.is-ended::before { background: linear-gradient(180deg, rgba(215, 180, 106, 0.6), rgba(185, 43, 36, 0.55)); }
+.free-event-banner.is-ended .feb-count { color: var(--gold); }
+
 /* ── 두 사람 궁합 보기 (Compatibility mode) ── */
 .compat-entry-btn {
   width: 100%;
@@ -2042,6 +2087,8 @@ body {
 
   <!-- Step 1: Entrance Cover -->
   <div class="step-screen active" id="step1">
+    <!-- 신년 오픈 3일 무료 이벤트 카운트다운 -->
+    <div class="free-event-banner" id="freeEventBanner" data-free-event role="status" aria-live="polite"></div>
     <section class="shrine-stage" aria-label="신당 제단" style="max-height:460px; aspect-ratio:3/3.6;">
       <img class="shrine-img" src="shrine.jpg" alt="자정의 촛불과 향 연기, 부적이 붙은 한국 전통 신당 제단">
       <div class="candle-flicker"></div>
@@ -3888,6 +3935,28 @@ body {
       .replace(/"/g, "&quot;");
   }
 
+  // === 신년 오픈 3일 무료 이벤트 카운트다운 ===
+  const FREE_EVENT_END_MS = new Date("2027-01-05T00:00:00+09:00").getTime();
+
+  function updateFreeEventBanners() {
+    const left = FREE_EVENT_END_MS - Date.now();
+    const active = left > 0;
+    let html;
+    if (active) {
+      const totalMin = Math.floor(left / 60000);
+      const d = Math.floor(totalMin / 1440);
+      const h = Math.floor((totalMin % 1440) / 60);
+      const m = totalMin % 60;
+      html = `<span class="feb-icon" aria-hidden="true">🎁</span> <span class="feb-text"><strong class="feb-title">신년 오픈 3일 무료 이벤트</strong> · 전체 풀이 무료 개방 중<span class="feb-sub"> (1/4 밤 마감 · 남은 시간 <strong class="feb-count">${d}일 ${h}시간 ${m}분</strong>)</span></span>`;
+    } else {
+      html = `<span class="feb-text">신년 오픈 3일 무료 이벤트가 종료됐어요 · <strong class="feb-count">신년 한정 오픈가 3,900원</strong></span>`;
+    }
+    document.querySelectorAll("[data-free-event]").forEach((el) => {
+      el.classList.toggle("is-ended", !active);
+      if (el.innerHTML !== html) el.innerHTML = html;
+    });
+  }
+
   // === DOM & state ===
   const $ = id => document.getElementById(id);
   const userNameEl = $("userName");
@@ -4230,9 +4299,10 @@ body {
           <h2>자시(子時) 심층 점사</h2>
           <span class="badge-demo">${paidUnlocked ? "열람 미리보기 ON" : "유료 잠금 상태"}</span>
         </div>
+        <div class="free-event-banner" data-free-event role="status" aria-live="polite"></div>
         <div class="price-banner">
           <span class="price-opening">신년 한정 오픈가 · 3,900원</span>
-          <span class="price-sub">2027 정미년 심층 풀리포트</span>
+          <span class="price-sub">3일 무료 이벤트 기간 중 전체 열람 가능 (1/4 마감 후 3,900원 전환 예정)</span>
         </div>
         <button type="button" class="paid-toggle-btn" id="togglePaidBtn">
           ${paidUnlocked ? "🔒 고객에게 보이는 잠금 화면으로 접어 보기" : "🔓 3,900원 리포트 전체 미리 열어 보기"}
@@ -4474,6 +4544,7 @@ body {
 
     // 오늘의 일진 뽑기 카드(입구 · 기운/부적 페이지)도 오늘 상태로 다시 그림
     renderDailyCards();
+    updateFreeEventBanners();
 
     const copyBtn = $("copySummaryBtn");
     const shareBox = $("shareSummaryBox");
@@ -5709,6 +5780,8 @@ body {
   loadCompatState();
   renderResult(false);
   renderDailyCards();
+  updateFreeEventBanners();
+  setInterval(updateFreeEventBanners, 1000);
   goToStep(1);
 })();
 </script>
