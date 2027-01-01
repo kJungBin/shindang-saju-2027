@@ -14,7 +14,7 @@
 //   GEMINI_MODEL (선택, 기본값 "gemini-3.5-flash-lite")
 //   DAILY_LIMIT_PER_IP (선택, 기본값 8)
 //   UNLOCK_CODE (Secret, 선택) — 결제 후 발송되는 열람 코드. 미설정 시 /api/unlock 이 503
-//   PAYMENT_URL (선택) — 1,900원 결제 페이지 URL. /api/config 로 프론트에 전달
+//   PAYMENT_URL (선택) — 1,900원 결제 페이지 URL. /api/config 로 프론트에 전달 (미설정 시 DEFAULT_PAYMENT_URL 사용)
 
 const RATE_BUCKET = new Map();
 const RESULT_CACHE = new Map();
@@ -216,6 +216,7 @@ function checkRateLimit(ip, limit, scope = "") {
 
 // ── 유료 잠금(2027-01-02 00:00 KST 즉시 시행 · 신년 한정 오픈가 1,900원) · 열람 코드 검증 ──
 const PAYWALL_AT = "2027-01-02T00:00:00+09:00";
+const DEFAULT_PAYMENT_URL = "https://www.latpeed.com/products/JBZob";
 const UNLOCK_ATTEMPTS_PER_IP_DAY = 15;
 
 function kstDayTag() {
@@ -258,7 +259,7 @@ async function handleUnlock(request, env) {
 }
 
 function handleConfig(env) {
-  const rawPay = String(env.PAYMENT_URL || "").trim();
+  const rawPay = String(env.PAYMENT_URL || "").trim() || DEFAULT_PAYMENT_URL;
   // http(s) URL만 공개 (javascript: 등 위험한 스킴 차단)
   const paymentUrl = /^https?:\/\//i.test(rawPay) ? rawPay : "";
   return jsonResp({

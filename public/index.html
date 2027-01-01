@@ -4047,7 +4047,7 @@ body {
   // === 유료 잠금(즉시 적용 · 신년 한정 오픈가 1,900원) · 결제/열람 코드 ===
   const PAYWALL_AT_MS = 0; // 즉시 유료 잠금 (유효한 열람 코드 보유자만 Page 5 열람)
   const UNLOCK_TOKEN_KEY = "saju_unlock_token";
-  const PAYMENT_URL = ""; // 비워 두면 /api/config 의 env.PAYMENT_URL 값을 사용합니다.
+  const PAYMENT_URL = "https://www.latpeed.com/products/JBZob"; // /api/config 의 env.PAYMENT_URL 값이 오면 그 값으로 덮어씁니다.
   let runtimePaymentUrl = "";
   let previewLocked = false; // 무료 이벤트 기간 중 잠금 화면 미리보기용
   let paywallActive = Date.now() >= PAYWALL_AT_MS;
