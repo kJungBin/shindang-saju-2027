@@ -4183,12 +4183,20 @@ body {
 
   // === Page 5 v3 맛보기 블러형 결제창 — 인용구·챕터 미리보기 문구 ===
   function paywallFirstSentence(text, maxLen = 46) {
+    const strip = (s) => s.replace(/^["“”'「」]+|["“”'「」]+$/g, "").trim();
     const t = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
     if (!t) return "";
-    const m = t.match(/^.*?[.!?。？！]/);
-    let s = (m ? m[0] : t).replace(/^["“”'「」]+|["“”'「」]+$/g, "").trim();
-    if (s.length > maxLen) s = s.slice(0, maxLen).trim() + "…";
-    return s;
+    const parts = t.match(/[^.!?。？！]+[.!?。？！]+|[^.!?。？！]+$/g) || [t];
+    let s = "";
+    for (let i = 0; i < parts.length; i++) {
+      const next = strip((s + " " + parts[i]).trim());
+      if (next.length > maxLen) break;
+      s = (s ? s + " " : "") + parts[i].trim();
+      if (next.length >= 20) break;
+    }
+    let out = strip(s || parts[0]);
+    if (out.length > maxLen) out = out.slice(0, maxLen).trim() + "…";
+    return out;
   }
 
   function buildPaywallTeaser(r, strength) {
