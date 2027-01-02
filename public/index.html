@@ -1209,124 +1209,239 @@ body {
 }
 
 .paywall-box {
-  background: #140F0E;
-  border: 1px solid rgba(185, 43, 36, 0.45);
+  background: #0F0C0C;
+  border: 1px solid rgba(215, 180, 106, 0.28);
 }
 
-/* ── Page 5 자동 잠금(페이월) — 자정 신당 다크 블러 오버레이 ── */
+/* ── Page 5 자동 잠금(페이월) — v3 맛보기 블러형 (옵시디언 다크 + 금빛) ── */
 .paywall-locked {
   position: relative;
   margin: 0 0 12px;
-  border-radius: 9px;
+  padding: 22px 14px 20px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(185, 43, 36, 0.5);
+  border: 1px solid rgba(215, 180, 106, 0.22);
   background:
-    radial-gradient(120% 90% at 50% 0%, rgba(185, 43, 36, 0.26) 0%, rgba(12, 9, 8, 0.97) 58%),
-    linear-gradient(180deg, #1A1210 0%, #0C0908 100%);
-  box-shadow: inset 0 1px 0 rgba(250, 241, 223, 0.06), 0 10px 28px rgba(0, 0, 0, 0.45);
+    radial-gradient(92% 46% at 84% 8%, rgba(215, 180, 106, 0.17) 0%, rgba(215, 180, 106, 0) 62%),
+    radial-gradient(84% 44% at 10% 36%, rgba(86, 142, 196, 0.12) 0%, rgba(86, 142, 196, 0) 66%),
+    radial-gradient(70% 36% at 50% 100%, rgba(185, 43, 36, 0.12) 0%, rgba(185, 43, 36, 0) 70%),
+    linear-gradient(180deg, #14151A 0%, #0B0C11 54%, #08080C 100%);
+  box-shadow: inset 0 1px 0 rgba(250, 241, 223, 0.07), 0 14px 34px rgba(0, 0, 0, 0.55);
 }
 .paywall-locked::before {
   content: "";
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 50% -12%, rgba(231, 200, 103, 0.2), transparent 48%),
-    repeating-linear-gradient(90deg, rgba(250, 241, 223, 0.025) 0 1px, transparent 1px 34px);
   z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 8% 12%, rgba(250, 241, 223, 0.7), transparent 100%),
+    radial-gradient(1px 1px at 22% 28%, rgba(250, 241, 223, 0.5), transparent 100%),
+    radial-gradient(1.6px 1.6px at 38% 9%, rgba(231, 200, 103, 0.6), transparent 100%),
+    radial-gradient(1px 1px at 55% 22%, rgba(250, 241, 223, 0.45), transparent 100%),
+    radial-gradient(1.3px 1.3px at 72% 14%, rgba(250, 241, 223, 0.6), transparent 100%),
+    radial-gradient(1px 1px at 86% 30%, rgba(231, 200, 103, 0.55), transparent 100%),
+    radial-gradient(1.5px 1.5px at 93% 8%, rgba(250, 241, 223, 0.5), transparent 100%),
+    radial-gradient(1px 1px at 14% 52%, rgba(250, 241, 223, 0.35), transparent 100%),
+    radial-gradient(1.2px 1.2px at 66% 44%, rgba(231, 200, 103, 0.4), transparent 100%),
+    radial-gradient(1px 1px at 30% 68%, rgba(250, 241, 223, 0.3), transparent 100%),
+    radial-gradient(1.4px 1.4px at 88% 62%, rgba(250, 241, 223, 0.32), transparent 100%),
+    radial-gradient(1px 1px at 48% 84%, rgba(231, 200, 103, 0.28), transparent 100%);
+  opacity: 0.85;
 }
-.paywall-blur {
+.paywall-locked::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  padding: 16px 14px;
-  filter: blur(7px);
-  opacity: 0.55;
+  z-index: 0;
+  top: -86px;
+  right: -72px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 1px solid rgba(215, 180, 106, 0.2);
+  box-shadow: 0 0 0 24px rgba(215, 180, 106, 0.04), inset 0 0 30px rgba(215, 180, 106, 0.08);
+  pointer-events: none;
+}
+
+/* 상단 맛보기 인용구 카드 */
+.pw-quote-card {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 19px 34px;
+  border-radius: 14px;
+  background: linear-gradient(158deg, rgba(54, 53, 60, 0.78) 0%, rgba(27, 27, 33, 0.84) 100%);
+  border: 1px solid rgba(215, 180, 106, 0.26);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(250, 241, 223, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.pw-quote-mark {
+  position: absolute;
+  font-family: Georgia, var(--font-display), serif;
+  font-size: 42px;
+  line-height: 1;
+  color: rgba(243, 235, 220, 0.42);
+  pointer-events: none;
+}
+.pw-quote-mark.open { left: 9px; top: 6px; }
+.pw-quote-mark.close { right: 9px; bottom: 0; }
+.pw-quote-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #F7F0E4;
+  text-align: center;
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 실제 챕터 제목 + 앞 문장 블러 미리보기 */
+.pw-blur-stack {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  margin: 16px auto 0;
+  padding: 0 6px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  text-align: center;
+  filter: blur(3.4px);
+  opacity: 0.62;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+  max-height: 216px;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 46%, rgba(0, 0, 0, 0.24) 82%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 46%, rgba(0, 0, 0, 0.24) 82%, rgba(0, 0, 0, 0) 100%);
 }
-.paywall-blur .pw-ghost {
-  height: 13px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, rgba(243, 235, 220, 0.34), rgba(215, 180, 106, 0.16));
-}
-.paywall-blur .pw-ghost.w80 { width: 80%; }
-.paywall-blur .pw-ghost.w72 { width: 72%; }
-.paywall-blur .pw-ghost.w64 { width: 64%; }
-.paywall-blur .pw-ghost.w52 { width: 52%; }
-.paywall-blur .pw-ghost.title { height: 18px; width: 46%; background: linear-gradient(90deg, rgba(231, 200, 103, 0.5), rgba(185, 43, 36, 0.2)); }
-.paywall-blur .pw-ghost.tall { height: 44px; width: 100%; background: linear-gradient(135deg, rgba(215, 180, 106, 0.22), rgba(185, 43, 36, 0.16)); }
-.paywall-overlay {
-  position: relative;
-  z-index: 2;
-  padding: 22px 15px 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  text-align: center;
-  background: linear-gradient(180deg, rgba(12, 9, 8, 0.34) 0%, rgba(12, 9, 8, 0.8) 36%, rgba(12, 9, 8, 0.94) 100%);
-}
-.paywall-seal {
-  align-self: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 21px;
-  line-height: 1;
-  background: radial-gradient(circle at 35% 30%, #C8332B, #7C1712);
-  border: 1px solid rgba(250, 241, 223, 0.35);
-  box-shadow: 0 0 0 5px rgba(185, 43, 36, 0.14), 0 8px 20px rgba(0, 0, 0, 0.55);
-  margin-bottom: 10px;
-}
-.paywall-kicker {
+.pw-blur-item {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 11.5px;
-  letter-spacing: 0.18em;
-  color: var(--gold);
-  margin-bottom: 4px;
-}
-.paywall-title {
-  margin: 0 0 7px;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.4;
-  color: #FAF1DF;
-  letter-spacing: -0.01em;
-}
-.paywall-desc {
-  margin: 0 auto 13px;
-  max-width: 420px;
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.56;
+  color: #D7D0C5;
   word-break: keep-all;
 }
-.paywall-overlay .price-banner {
-  justify-content: center;
+.pw-blur-ch {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgba(215, 180, 106, 0.24);
+  color: #F2D58E;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* 하단 다크 글래스 결제 카드 */
+.pw-pay-card {
+  position: relative;
+  z-index: 2;
+  max-width: 420px;
+  margin: 2px auto 0;
+  padding: 20px 16px 16px;
+  border-radius: 16px;
+  background: linear-gradient(168deg, rgba(40, 39, 46, 0.86) 0%, rgba(20, 20, 25, 0.92) 62%, rgba(14, 14, 18, 0.95) 100%);
+  border: 1px solid rgba(215, 180, 106, 0.3);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(250, 241, 223, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   text-align: center;
-  margin-bottom: 11px;
-  background: linear-gradient(90deg, rgba(185, 43, 36, 0.34), rgba(215, 180, 106, 0.16));
+}
+.pw-pay-card::before {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(250, 226, 160, 0.75), transparent);
+  pointer-events: none;
+}
+.pw-open-badge {
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(215, 180, 106, 0.72);
+  background: rgba(215, 180, 106, 0.1);
+  color: #ECCF8C;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   box-shadow: inset 0 1px 0 rgba(250, 241, 223, 0.08);
 }
-.paywall-overlay .price-opening { font-size: 18px; }
-.paywall-pay-btn {
-  margin-top: 0;
-  min-height: 54px;
-  font-size: 16.5px;
-  letter-spacing: 0.01em;
+.pw-price {
+  margin: 10px 0 14px;
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #FBE7AE 0%, #E8BE66 52%, #C9943C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(215, 180, 106, 0.28));
 }
+.pw-check-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.pw-check-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(215, 180, 106, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: #EFE6D6;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.pw-check-chips li span { color: #E9C673; font-weight: 800; }
+.paywall-pay-btn {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 0;
+  border: 1px solid rgba(255, 236, 178, 0.78);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #F6DE9E 0%, #E9BE63 46%, #D6A248 100%);
+  color: #2B1A08;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(214, 162, 72, 0.32), inset 0 1px 0 rgba(255, 250, 230, 0.65);
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.45);
+}
+.paywall-pay-btn:active { transform: scale(0.985); }
 .paywall-pay-notice {
   margin-top: 8px;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px dashed var(--line-strong);
   background: rgba(215, 180, 106, 0.08);
   color: #EFE2CC;
@@ -1336,17 +1451,17 @@ body {
 }
 .paywall-unlock-row {
   display: flex;
-  gap: 7px;
-  margin-top: 13px;
+  gap: 8px;
+  margin-top: 12px;
 }
 .paywall-unlock-row input {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 46px;
-  padding: 0 12px;
-  border-radius: 7px;
-  border: 1px solid var(--line-strong);
-  background: #0F0B0A;
+  min-height: 50px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(215, 180, 106, 0.26);
+  background: rgba(8, 8, 12, 0.72);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 15px;
@@ -1354,17 +1469,25 @@ body {
   outline: none;
 }
 .paywall-unlock-row input:focus { border-color: var(--gold); }
-.paywall-unlock-row input::placeholder { color: rgba(179, 164, 146, 0.7); letter-spacing: 0; }
-.paywall-unlock-row .btn-secondary {
+.paywall-unlock-row input::placeholder { color: rgba(179, 164, 146, 0.72); letter-spacing: 0; }
+.pw-unlock-btn {
   flex: 0 0 auto;
-  min-width: 92px;
-  min-height: 46px;
-  padding: 0 14px;
+  min-width: 78px;
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(215, 180, 106, 0.34);
+  background: linear-gradient(180deg, rgba(62, 60, 68, 0.78), rgba(30, 30, 36, 0.86));
+  color: #F1E6D2;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
 }
-.paywall-unlock-row .btn-secondary:disabled { opacity: 0.55; cursor: default; }
+.pw-unlock-btn:disabled { opacity: 0.55; cursor: default; }
 .paywall-unlock-msg {
-  min-height: 18px;
-  margin-top: 7px;
+  min-height: 17px;
+  margin-top: 6px;
   font-size: 12.5px;
   line-height: 1.45;
   color: #F5A39C;
@@ -1372,10 +1495,56 @@ body {
 }
 .paywall-unlock-msg.is-ok { color: #9ED6A8; }
 .paywall-note {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 11.5px;
   line-height: 1.55;
-  color: rgba(179, 164, 146, 0.9);
+  color: rgba(205, 194, 178, 0.86);
+  word-break: keep-all;
+}
+
+/* 결제 카드 바로 아래 — 자주 묻는 것 (미니멀 구분선 리스트) */
+.pw-faq {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  margin: 24px auto 2px;
+  padding: 0 4px;
+  text-align: left;
+}
+.pw-faq-title {
+  margin: 0 0 2px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(215, 180, 106, 0.2);
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #F6E2AE 0%, #D9B263 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.pw-faq-list { margin: 0; padding: 0; }
+.pw-faq-item {
+  padding: 14px 0 13px;
+  border-bottom: 1px solid rgba(215, 180, 106, 0.14);
+}
+.pw-faq-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+.pw-faq-item dt {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #F4EAD8;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.pw-faq-item dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #B7AB9B;
   word-break: keep-all;
 }
 
@@ -4011,6 +4180,63 @@ body {
     return `"마음과 기운을 물으셨소. ${r.shinsal.includes("괴강살(魁罡殺)") ? "괴강이 앉은 사람은 보통 때보다 밤의 근심이 깊소." : "혼자 삼키는 버릇이 쌓이면 판단력이 흐려지오."} 잠을 아끼지 말고, 내 기운을 채우는 ${EL_NAME[strength.yongsinEl]} 환경부터 챙기시오."`;
   }
 
+  // === Page 5 v3 맛보기 블러형 결제창 — 인용구·챕터 미리보기 문구 ===
+  function paywallFirstSentence(text, maxLen = 46) {
+    const t = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!t) return "";
+    const m = t.match(/^.*?[.!?。？！]/);
+    let s = (m ? m[0] : t).replace(/^["“”'「」]+|["“”'「」]+$/g, "").trim();
+    if (s.length > maxLen) s = s.slice(0, maxLen).trim() + "…";
+    return s;
+  }
+
+  function buildPaywallTeaser(r, strength) {
+    const reading = lastAiReading && typeof lastAiReading === "object" ? lastAiReading : {};
+    const yr = ORACLE_2027[r.year2027God];
+    const name = (userNameEl && userNameEl.value ? userNameEl.value.trim() : "") || "그대";
+    const pick = (...vals) => {
+      for (let i = 0; i < vals.length; i++) {
+        const v = vals[i];
+        if (typeof v === "string" && v.trim()) return v.trim();
+      }
+      return "";
+    };
+
+    // 상단 큰따옴표 카드: AI 인용구 → AI 요약 앞문장 → 계산된 기본 훅
+    const quote = paywallFirstSentence(pick(reading.quote), 44)
+      || paywallFirstSentence(pick(reading.summary, reading.yearSummary), 44)
+      || `2027 정미년 ${r.year2027God}의 기운 — ${yr.quote}`;
+
+    // 블러 영역: 실제 챕터 제목 + 앞 문장
+    const months = buildMonths2027(r, strength);
+    const match = buildRelationsMatch(r, strength);
+    const qf = reading.quarterFlow && typeof reading.quarterFlow === "object" ? reading.quarterFlow : {};
+    const askFallback = buildAskAnswer(currentAskTopic, r, strength);
+
+    const items = [
+      { chapter: "1:1 고민 직답", text: paywallFirstSentence(pick(reading.askReply, askFallback), 46) },
+      { chapter: "재물·직장 흐름", text: paywallFirstSentence(pick(reading.money, reading.yearSummary, yr.money), 46) },
+      { chapter: "연애·인연운", text: paywallFirstSentence(pick(reading.love, match.goodDesc), 46) },
+      { chapter: "4계절 흐름 & 12개월 월운", text: paywallFirstSentence(pick(qf.q1, `${months[0].label} ${months[0].badge} — ${months[0].desc}`), 46) }
+    ];
+    return { quote, items };
+  }
+
+  // AI 공수가 도착하거나 다시 그려질 때 잠금 화면 맛보기 문구를 실제 내용으로 갱신
+  function refreshPaywallTeaser() {
+    const lock = $("paywallLocked");
+    if (!lock || !lastComputed) return;
+    const teaser = buildPaywallTeaser(lastComputed.r, lastComputed.strength);
+    const qEl = $("paywallTeaserQuote");
+    if (qEl && teaser.quote) qEl.textContent = teaser.quote;
+    const stack = $("paywallBlurStack");
+    if (stack) {
+      stack.innerHTML = teaser.items.map(it =>
+        `<p class="pw-blur-item"><span class="pw-blur-ch">${esc(it.chapter)}</span> “${esc(it.text)}”</p>`
+      ).join("");
+    }
+  }
+
   let paidUnlocked = true;
   let currentAskTopic = "money";
   let currentQuestion = "";
@@ -4506,38 +4732,59 @@ body {
               </div>
             </div>
           `;
-        })() : `
+        })() : (() => {
+          const teaser = buildPaywallTeaser(r, strength);
+          return `
           <div class="paywall-locked" id="paywallLocked">
-            <div class="paywall-blur" aria-hidden="true">
-              <div class="pw-ghost title"></div>
-              <div class="pw-ghost w80"></div>
-              <div class="pw-ghost w64"></div>
-              <div class="pw-ghost tall"></div>
-              <div class="pw-ghost w72"></div>
-              <div class="pw-ghost w52"></div>
-              <div class="pw-ghost w80"></div>
-              <div class="pw-ghost w64"></div>
-              <div class="pw-ghost tall"></div>
+            <figure class="pw-quote-card">
+              <span class="pw-quote-mark open" aria-hidden="true">“</span>
+              <blockquote class="pw-quote-text" id="paywallTeaserQuote">${esc(teaser.quote)}</blockquote>
+              <span class="pw-quote-mark close" aria-hidden="true">”</span>
+            </figure>
+            <div class="pw-blur-stack" id="paywallBlurStack" aria-hidden="true">
+              ${teaser.items.map(it => `<p class="pw-blur-item"><span class="pw-blur-ch">${esc(it.chapter)}</span> “${esc(it.text)}”</p>`).join("")}
             </div>
-            <div class="paywall-overlay">
-              <div class="paywall-seal" aria-hidden="true">🔒</div>
-              <div class="paywall-kicker">자시(子時) 심층 점사</div>
-              <h3 class="paywall-title">자시 심층 점사<br>열람 코드로 열립니다</h3>
-              <p class="paywall-desc">1:1 고민 직답 · 4계절 흐름 · 개운 행동 3가지 · 12개월 월운</p>
-              <div class="price-banner">
-                <span class="price-opening">신년 한정 오픈가 · 1,900원</span>
-              </div>
-              <button type="button" class="btn-primary paywall-pay-btn" id="paywallPayBtn">💳 1,900원 결제하고 열람 코드 받기</button>
+            <div class="pw-pay-card">
+              <div class="pw-open-badge">신년 한정 오픈가</div>
+              <div class="pw-price">1,900원</div>
+              <ul class="pw-check-chips" aria-label="포함 내용">
+                <li><span aria-hidden="true">✓</span> 고민 직답</li>
+                <li><span aria-hidden="true">✓</span> 4계절 흐름</li>
+                <li><span aria-hidden="true">✓</span> 부적 저장</li>
+              </ul>
+              <button type="button" class="paywall-pay-btn" id="paywallPayBtn">전체 리포트 열기</button>
               <div class="paywall-pay-notice" id="paywallPayNotice" role="status" style="display:none;"></div>
               <div class="paywall-unlock-row">
-                <input id="unlockCodeInput" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="열람 코드 입력" aria-label="열람 코드 입력">
-                <button type="button" class="btn-secondary" id="unlockCodeBtn">해제하기</button>
+                <input id="unlockCodeInput" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="열람 코드" aria-label="열람 코드 입력">
+                <button type="button" class="pw-unlock-btn" id="unlockCodeBtn">해제</button>
               </div>
               <div class="paywall-unlock-msg" id="paywallUnlockMsg" role="status" aria-live="polite"></div>
-              <p class="paywall-note">결제 즉시 알림톡·이메일로 열람 코드가 자동 발송됩니다.</p>
+              <p class="paywall-note">결제 즉시 알림톡·이메일로 열람 코드 자동 발송 · 구매 후 즉시 열람</p>
             </div>
+            <section class="pw-faq" aria-labelledby="pwFaqTitle">
+              <h3 class="pw-faq-title" id="pwFaqTitle">자주 묻는 것</h3>
+              <dl class="pw-faq-list">
+                <div class="pw-faq-item">
+                  <dt>태어난 시를 몰라도 되나요?</dt>
+                  <dd>네. 년·월·일 여섯 글자만으로도 풀이해 드려요. 시간을 모르시면 시주를 비우고 나머지 기운으로 봐 드립니다.</dd>
+                </div>
+                <div class="pw-faq-item">
+                  <dt>결제하면 바로 볼 수 있나요?</dt>
+                  <dd>네. 래피드 결제 직후 알림톡과 이메일로 열람 코드가 자동 발송돼요. 위 입력창에 코드만 넣으시면 즉시 열립니다.</dd>
+                </div>
+                <div class="pw-faq-item">
+                  <dt>나중에 다시 볼 수 있나요?</dt>
+                  <dd>네. 이 기기에서는 열람 인증이 유지되며, 다른 기기나 브라우저에서도 받으신 열람 코드를 다시 입력하면 언제든 열어 볼 수 있습니다.</dd>
+                </div>
+                <div class="pw-faq-item">
+                  <dt>환불되나요?</dt>
+                  <dd>디지털 콘텐츠 특성상 열람 코드 발송·열람 이후에는 단순 변심 환불이 어렵습니다. 다만 시스템 오류로 풀이가 안 열렸다면 카카오톡 문의 채널로 말씀해 주세요. 확인 후 바로 도와드리겠습니다.</dd>
+                </div>
+              </dl>
+            </section>
           </div>
-        `}
+        `;
+        })()}
         <div id="shareSummaryBox" style="display:none; margin:0 0 12px; background:#0F0B0A; border:1px solid var(--line); border-radius:7px; padding:11px; font-size:13px; color:var(--ink); white-space:pre-line; user-select:text; -webkit-user-select:text;"></div>
         <div class="btn-row">
           <button type="button" class="btn-secondary" id="copySummaryBtn">점사 요약 펼치기</button>
@@ -4856,6 +5103,9 @@ body {
       });
     }
     showEl("#aiLuckyBlock", actions.length > 0);
+
+    // 잠금 화면(Page 5 v3) 맛보기 인용구·블러 문구도 받은 AI 공수로 갱신
+    refreshPaywallTeaser();
   }
 
   async function fetchAiReading(topic = currentAskTopic, question = currentQuestion) {
